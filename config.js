@@ -3,8 +3,8 @@ window.SHOP = {
   name: "Swarna Nagalu", // your shop name
   whatsapp: "919317142434", // country code + number, digits only, e.g. "91XXXXXXXXXX"
   sample: true,          // set to false once the details are yours
-  // TODAY'S RATE: update these every morning (rupees per gram), then save.
-  // On GitHub: open config.js > pencil icon > edit > Commit changes. Site updates in ~1 minute.
+  // Rates now update automatically twice a day (rates.json, from scripts/update_rates.py).
+  // These numbers are only a backup, used if rates.json cannot be loaded.
   rates: {
     date: "24 Dec 2026",
     gold24: 12612,

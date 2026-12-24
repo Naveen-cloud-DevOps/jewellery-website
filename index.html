@@ -226,7 +226,7 @@ const PIECES={haram:{name:"Temple haram",g:{gold:62,silver:52,platinum:86}},
  choker:{name:"Bridal choker",g:{gold:48,silver:40,platinum:66}},
  kasu:{name:"Kasu mala (coin necklace)",g:{gold:40,silver:34,platinum:55}},
  vaddanam:{name:"Vaddanam (waist belt)",g:{gold:120,silver:105,platinum:165}}};
-const R=SHOP.rates||{};
+const R=Object.assign({},SHOP.rates||{});
 const inr=n=>"\u20B9"+Math.round(n).toLocaleString("en-IN");
 const rateOf=m=>({gold:R.gold22,gold18:R.gold18,rose:R.gold18,silver:R.silver,platinum:R.platinum})[m];
 const est=k=>{const[m,p]=k.split("-"),r=rateOf(m);return r?"Metal value about "+inr(r*grams(m,p))+" today":""};
@@ -287,12 +287,14 @@ $("send").onclick=async()=>{
 };
 document.querySelector('.logo').textContent=SHOP.name;document.title=SHOP.name+" Jewellery";
 ui();filters();kinds();grid();tray();
-if(R.gold22){const list=[["24K Gold","#f0c75e",R.gold24,"999 purity"],["22K Gold","#e8b85e",R.gold22,"916 hallmark"],["18K Gold","#e2b76a",R.gold18,"750, also rose gold"],["Silver","#d9dde3",R.silver,"per kg "+inr(R.silver*1000)],["Platinum","#b9c6d6",R.platinum,"950 purity"]].filter(x=>x[2]);
+function showRates(){if(!R.gold22)return;$("rateGrid").innerHTML="";const list=[["24K Gold","#f0c75e",R.gold24,"999 purity"],["22K Gold","#e8b85e",R.gold22,"916 hallmark"],["18K Gold","#e2b76a",R.gold18,"750, also rose gold"],["Silver","#d9dde3",R.silver,"per kg "+inr(R.silver*1000)],["Platinum","#b9c6d6",R.platinum,"950 purity"]].filter(x=>x[2]);
   for(const[n,c,v,sub]of list){const d=document.createElement("div");d.className="rate";d.style.setProperty("--c",c);
     d.innerHTML=`<small>${n}</small><b>${inr(v)}<span> /g</span></b><span>10 g: ${inr(v*10)} &middot; ${sub}</span>`;$("rateGrid").append(d)}
-  $("rateNote").textContent="Rates for "+(R.date||"today")+". Final price adds making charges and 3% GST. Confirm today's price on WhatsApp before you order.";
+  $("rateNote").textContent="Rates for "+(R.date||"today")+(R.updated?", updated automatically at "+R.updated.slice(11):"")+". Final price adds making charges and 3% GST. Confirm today's price on WhatsApp before you order.";
   $("rateBar").innerHTML="Today "+(R.date||"")+" &middot; 22K "+inr(R.gold22)+"/g"+(R.gold24?" &middot; 24K "+inr(R.gold24)+"/g":"")+(R.silver?" &middot; Silver "+inr(R.silver)+"/g":"")+(R.platinum?" &middot; Platinum "+inr(R.platinum)+"/g":"");
   $("rates").hidden=false}
+showRates();
+fetch("rates.json?d="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.gold22){Object.assign(R,j);showRates();grid()}}).catch(()=>{});
 for(const x of SHOP.photos||[]){const d=document.createElement("article");d.className="item";
   const i=document.createElement("img"),h=document.createElement("h3"),t=document.createElement("small"),a=document.createElement("a");
   i.src=x.file;i.alt=x.name;i.loading="lazy";h.textContent=x.name;t.textContent=x.detail||"";
