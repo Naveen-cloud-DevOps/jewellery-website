@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="22K, 18K and rose gold jewellery you can turn around in 3D: temple harams, bridal chokers, mangalsutras and kadas. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><circle cx=%2716%27 cy=%2719%27 r=%279%27 fill=%27none%27 stroke=%27%23d49a2a%27 stroke-width=%274%27/><path d=%27M16 2l6 6-6 6-6-6z%27 fill=%27%23b3105a%27/></svg>">
+<title>Nilaya 3D Jewellery Showroom</title>
+<meta name="claude:search" content="A 3D jewellery showroom website for gold, silver and platinum, under a sample brand name. Visitors rotate rings, necklaces, bracelets and earrings in 3D, switch metals, collect pieces into a tray, sign up, ask an assistant and order on WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#fbf6ec;--panel:#fffdf8;--ink:#2b1d0e;--muted:#76624a;--rani:#7c1d2e;--teal:#0e2620;--gold:#c9a04a;--gold2:#f3d98b;--metal:#e8b85e;--line:rgba(43,29,14,.16);--gg:linear-gradient(135deg,#8a6420,#e9c46a 35%,#fff1bf 50%,#d4a540 65%,#8a6420)}
+.gold-text{background:linear-gradient(180deg,#e0b24c,#a87a22);-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:13px;color:var(--gold);font-weight:500;margin-bottom:14px;display:block}
+.solid{background:var(--gg)!important;border-color:#b8902f!important;color:#2b1d0e!important;box-shadow:0 6px 20px rgba(185,140,40,.35)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(30px,4.5vw,52px);margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;background:none;border:1px solid var(--line);border-radius:40px;padding:10px 22px;text-decoration:none;color:var(--ink);display:inline-block}
+.solid{font-weight:500}
+:focus-visible{outline:2px solid var(--rani);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(251,246,236,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:68px}
+@media(max-width:440px){header button{padding:8px 13px;font-size:15px}.logo{font-size:23px}}
+.logo{font:600 30px 'Bodoni Moda',serif;margin-right:auto;letter-spacing:.04em;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{background:var(--teal);color:var(--gold2);text-align:center;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:8px 12px}
+header a.nav{color:var(--muted);text-decoration:none}
+@media(max-width:640px){header a.nav{display:none}}
+</style>
+<div class="bar">BIS hallmark guide &middot; 22K &middot; 18K &middot; Rose gold &middot; Order on WhatsApp</div>
+<header><div class="wrap">
+  <span class="logo">Nilaya</span>
+  <a class="nav" href="#occasion">Occasions</a>
+  <a class="nav" href="#collection">Collection</a>
+  <a class="nav" href="#purity">Purity</a>
+  <button class="solid" id="openSignup">Sign up</button>
+  <button id="openTray">My tray (<span id="count">0</span>)</button>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:5fr 7fr;align-items:center;min-height:calc(100vh - 68px);gap:16px}
+.hero h1{font-size:clamp(38px,4.6vw,64px)}
+.hero p{color:var(--muted);margin:20px 0 26px;max-width:42ch}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+#pieces button,#kind button{padding:5px 14px;font-size:15px}
+.pick button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--c)}
+.stage{position:relative;height:min(78vh,680px);background:radial-gradient(ellipse at 50% 45%,#2c5a4c,#0e2620 62%,#07140f);box-shadow:0 30px 80px rgba(14,38,32,.35);border-radius:999px 999px 24px 24px;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:8px;margin:14px 0}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.hint{position:absolute;bottom:14px;width:100%;text-align:center;color:var(--gold2);letter-spacing:.1em;font-size:14px;pointer-events:none}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px}.stage{height:58vh;order:-1}}
+</style>
+<main>
+<section class="wrap hero">
+  <div>
+    <span class="eyebrow">Handcrafted gold &middot; In 3D</span>
+    <h1>Gold that you can <span class="gold-text">turn in your hand</span> before you buy</h1>
+    <p>Temple harams, bridal chokers, mangalsutras, kadas and more in 22K, 18K and rose gold. Choose a piece, change the metal, and add it to your tray.</p>
+    <div class="pick" id="metals" role="group" aria-label="Metal"></div>
+    <div class="pick" id="pieces" role="group" aria-label="Piece"></div>
+    <div class="cta"><button class="solid" id="addHero">Add this piece to tray</button><a class="btn" href="#collection">See all pieces</a></div>
+  </div>
+  <div class="stage"><canvas id="view" aria-label="3D view of the selected jewellery piece. Use arrow keys to rotate." tabindex="0"></canvas><div class="hint" id="hint">Drag to rotate</div></div>
+</section>
+
+<style>
+#collection{padding-top:90px;padding-bottom:40px}
+#collection>p{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 22px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:12px 12px 18px;transition:transform .3s,box-shadow .3s}
+.item:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(43,29,14,.14)}
+.item .pic{width:100%;aspect-ratio:1;border:1px solid rgba(201,160,74,.55);border-radius:200px 200px 12px 12px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2c5a4c,#0e2620 70%)}
+.item img{width:100%;height:100%;display:block;object-fit:cover;image-rendering:auto}
+.item h3{font-size:21px;margin:14px 4px 4px}.item small{margin-left:4px}
+.item small{display:block;color:var(--muted);font-size:15px;margin-bottom:12px}
+</style>
+<style>
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:30px}
+.trust div{background:var(--panel);padding:22px;text-align:center}.trust b{display:block;font:400 24px 'Bodoni Moda',serif}.trust span{color:var(--muted);font-size:14px}
+#occasion{padding-top:90px}.occ{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.occ button{border-radius:24px;padding:28px 22px;text-align:left;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;border:1px solid rgba(201,160,74,.6);background:radial-gradient(circle at 80% 10%,rgba(243,217,139,.35),transparent 45%),linear-gradient(160deg,#1f4a3f,#0e2620);transition:transform .3s}
+.occ button:nth-child(2){background:radial-gradient(circle at 80% 10%,rgba(243,217,139,.35),transparent 45%),linear-gradient(160deg,#8b2435,#4a0f1b)}
+.occ button:nth-child(4){background:radial-gradient(circle at 80% 10%,rgba(243,217,139,.35),transparent 45%),linear-gradient(160deg,#5a4320,#2b1d0e)}
+.occ button:hover{transform:translateY(-6px)}.occ b{font:400 28px 'Bodoni Moda',serif;color:var(--gold2)}.occ span{font-size:15px;opacity:.85;margin-top:6px}
+@media(max-width:860px){.trust,.occ{grid-template-columns:1fr 1fr}}
+</style>
+<section class="wrap"><div class="trust"><div><b class="gold-text">916</b><span>22K hallmark guide</span></div><div><b class="gold-text">3D</b><span>Turn every piece</span></div><div><b class="gold-text">16</b><span>Designs to explore</span></div><div><b class="gold-text">Today</b><span>Price at the day's gold rate</span></div></div></section>
+<section class="wrap" id="occasion"><span class="eyebrow">Shop by occasion</span><h2>A piece for every <span class="gold-text">moment</span></h2>
+<div class="occ" id="occ"><button data-p="haram"><b>Temple</b><span>Long haram with mango motifs</span></button><button data-p="choker"><b>Bridal</b><span>Rubies, emeralds and pearl drops</span></button><button data-p="mangalsutra"><b>Everyday</b><span>Mangalsutra and link chains</span></button><button data-p="kada"><b>Gifting</b><span>Kadas, rings and nose rings</span></button></div></section>
+<style>#real{padding-top:90px}#real[hidden]{display:none}#real img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:200px 200px 10px 10px;border:2px solid var(--gold)}</style>
+<section class="wrap" id="real" hidden><span class="eyebrow">Lookbook</span><h2>From our counter</h2><div class="grid" id="photos"></div></section>
+<section class="wrap" id="collection">
+  <span class="eyebrow">The collection</span><h2>Explore in <span class="gold-text">gold</span></h2>
+  <p>Sample pieces and weights. Price is confirmed at the day's metal rate when you enquire.</p>
+  <div class="pick" id="filter" role="group" aria-label="Filter by metal"></div>
+  <div class="pick" id="kind" role="group" aria-label="Filter by ornament"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+#purity{margin-top:70px;margin-bottom:90px;padding-top:56px;padding-bottom:56px;background:radial-gradient(circle at 90% 0,rgba(243,217,139,.18),transparent 40%),var(--teal);color:#fff;border-radius:28px;border:1px solid rgba(201,160,74,.5)}
+#purity .marks{border-color:rgba(255,255,255,.2)}#purity .marks p{color:#cfe8e6}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--line)}
+.marks div{padding:28px 24px 0 0}
+.marks b{display:block;font:400 clamp(56px,8vw,104px)/1 'Bodoni Moda',serif;color:var(--c)}
+.marks p{color:var(--muted);max-width:32ch;margin-top:10px}
+@media(max-width:700px){.marks{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:15px}
+</style>
+<section class="wrap" id="purity">
+  <h2>Read the stamp before you pay</h2>
+  <div class="marks">
+    <div style="--c:#e8b85e"><b>916</b><h3>22K gold</h3><p>91.6% pure gold. In India, check for the BIS mark and the six-character HUID code.</p></div>
+    <div style="--c:#e2b76a"><b>750</b><h3>18K and rose gold</h3><p>75% pure gold. Harder than 22K, so it holds small stones well.</p></div>
+    <div style="--c:#e3e6ea"><b>925</b><h3>Sterling silver</h3><p>92.5% pure silver, with other metal added for strength.</p></div>
+    <div style="--c:#b9c6d6"><b>950</b><h3>Platinum</h3><p>95% pure platinum. Dense, naturally white, and needs no plating.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap" id="foot">3D pictures are illustrations. Confirm design, weight and price before you buy.</div></footer>
+
+<style>
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);background:var(--panel);color:var(--ink);border:0;border-left:1px solid var(--line);padding:24px;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+dialog input{width:100%;background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:12px}
+dialog .cta{margin-top:18px}
+#msg{margin-top:12px;color:var(--muted);font-size:14px;white-space:pre-wrap;user-select:all}
+</style>
+<dialog id="tray" aria-label="My tray">
+  <div class="row"><h3>My tray</h3><button id="closeTray">Close</button></div>
+  <div id="list"></div>
+  <input id="name" placeholder="Your name" aria-label="Your name">
+  <input id="phone" type="tel" placeholder="Phone number" aria-label="Phone number">
+  <div class="cta"><button class="solid" id="send">Copy order message</button><a class="btn" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a></div>
+  <div id="msg" aria-live="polite"></div>
+</dialog>
+
+<style>
+dialog#signup{margin:auto;height:fit-content;border-radius:18px;border:1px solid var(--line);width:min(400px,calc(100% - 32px))}
+#signup label{display:block;margin-top:12px;font-size:15px}#signup input{margin-top:4px}#signup input[type=checkbox]{width:auto;margin-right:8px}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.float>*{box-shadow:0 6px 18px rgba(61,10,36,.28);font-weight:500}
+@media(max-width:640px){.float{flex-direction:row;right:10px;bottom:10px}.float>*{padding:8px 14px;font-size:14px}#chat{bottom:64px}}
+#wafab{background:#0b6b3a;border-color:#0b6b3a;color:#fff}
+#chat{position:fixed;right:16px;bottom:130px;z-index:7;width:min(360px,calc(100% - 32px));height:min(480px,calc(100vh - 160px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(61,10,36,.3);overflow:hidden}
+#chat[hidden]{display:none}
+#chat .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--teal);color:var(--gold2)}
+#chat .top button{color:#fff;border-color:rgba(255,255,255,.35);padding:4px 14px}
+#log{flex:1;overflow:auto;padding:12px;font-size:15px}
+#log p{margin-bottom:8px;padding:8px 12px;border-radius:12px;background:var(--bg);white-space:pre-wrap;max-width:88%}
+#log p.me{margin-left:auto;background:var(--rani);color:#fff}
+#ask{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:40px;padding:8px 14px;background:#fff}
+#toast{position:fixed;left:16px;bottom:16px;z-index:8;max-width:min(320px,60%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px}
+#toast:empty{display:none}
+footer{padding-bottom:150px!important}
+</style>
+<dialog id="signup" aria-label="Sign up">
+  <div class="row"><h3 id="suTitle">Join us</h3><button id="closeSignup">Close</button></div>
+  <form id="suForm" novalidate>
+    <label>Name<input id="suName" autocomplete="name"></label>
+    <label>WhatsApp number<input id="suPhone" type="tel" autocomplete="tel"></label>
+    <label>City<input id="suCity" autocomplete="address-level2"></label>
+    <label><input id="suOk" type="checkbox">Send me new designs on WhatsApp</label>
+    <div class="cta"><button class="solid">Sign up on WhatsApp</button></div>
+  </form>
+  <div id="suMsg" aria-live="polite" style="margin-top:12px;white-space:pre-wrap;user-select:all;font-size:14px"></div>
+</dialog>
+<div class="float"><button class="solid" id="chatBtn" aria-expanded="false">Ask our assistant</button><a class="btn" id="wafab" target="_blank" rel="noopener">WhatsApp us</a></div>
+<div id="chat" hidden role="dialog" aria-label="Shop assistant">
+  <div class="top"><span id="botName">Shop assistant</span><button id="chatClose">Close</button></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="ask"><input id="q" placeholder="Ask about purity, orders, designs" aria-label="Your question" autocomplete="off"><button class="solid">Send</button></form>
+</div>
+<div id="toast" aria-live="polite"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="config.js"></script>
+<script>
+const SHOP=window.SHOP||{name:"Nilaya",whatsapp:"",sample:true,photos:[]};
+const SHOP_WHATSAPP=String(SHOP.whatsapp||"").replace(/\D/g,"");
+const METALS={gold:{name:"22K Gold",stamp:"22K (916)",c:"#e8b85e",hex:0xe9b354,rough:.16},
+ gold18:{name:"18K Gold",stamp:"18K (750)",c:"#e2c27a",hex:0xe6c27a,rough:.14,w:.93},
+ rose:{name:"Rose gold",stamp:"18K (750) rose",c:"#e7a68a",hex:0xeaa486,rough:.15,w:.93},
+ silver:{name:"Silver",stamp:"925 sterling",c:"#e3e6ea",hex:0xe8eaee,rough:.2},
+ platinum:{name:"Platinum",stamp:"950",c:"#b9c6d6",hex:0xd3d9e3,rough:.12}};
+const PIECES={haram:{name:"Temple haram",g:{gold:62,silver:52,platinum:86}},
+ mangalsutra:{name:"Mangalsutra",g:{gold:14,silver:12,platinum:19}},
+ kada:{name:"Ruby kada",g:{gold:30,silver:26,platinum:42}},
+ nath:{name:"Pearl nath",g:{gold:3.5,silver:3,platinum:4.8}},
+ chain:{name:"Link chain",g:{gold:20,silver:17,platinum:28}},
+ ring:{name:"Solitaire ring",g:{gold:4.2,silver:3.1,platinum:5.6}},
+ jhumka:{name:"Jhumka earrings",g:{gold:11.5,silver:9.8,platinum:13.9}},
+ bangle:{name:"Beaded bangle",g:{gold:18,silver:24,platinum:27}},
+ pendant:{name:"Drop pendant",g:{gold:6.4,silver:5.2,platinum:7.8}},
+ necklace:{name:"Ruby necklace",g:{gold:32,silver:28,platinum:45}},
+ bracelet:{name:"Stone bracelet",g:{gold:12,silver:10,platinum:16}},
+ hoops:{name:"Hoop earrings",g:{gold:5.5,silver:4.6,platinum:7}},
+ tikka:{name:"Maang tikka",g:{gold:8,silver:7,platinum:11}},
+ choker:{name:"Bridal choker",g:{gold:48,silver:40,platinum:66}},
+ kasu:{name:"Kasu mala (coin necklace)",g:{gold:40,silver:34,platinum:55}},
+ vaddanam:{name:"Vaddanam (waist belt)",g:{gold:120,silver:105,platinum:165}}};
+const saved=window.claude?.hot?.data||{};
+const state={metal:saved.metal||"gold",piece:saved.piece||"haram",filter:saved.filter||"gold",kind:saved.kind||"all",su:saved.su||{},chat:saved.chat||[],tray:saved.tray||[],name:saved.name||"",phone:saved.phone||""};
+window.claude?.hot?.snapshot?.(()=>state);
+if(SHOP.sample)document.getElementById("foot").textContent="Sample shop: the name, weights and 3D pictures are illustrations, not real stock.";
+const $=id=>document.getElementById(id);
+const label=k=>{const[m,p]=k.split("-");return METALS[m].name+" "+PIECES[p].name.toLowerCase()};
+const grams=(m,p)=>PIECES[p].g[m]??Math.round(PIECES[p].g.gold*(METALS[m].w||1)*10)/10;
+const detail=k=>{const[m,p]=k.split("-");return METALS[m].stamp+", about "+grams(m,p)+" g"};
+
+function chips(el,entries,key,after){
+  el.innerHTML="";
+  for(const[k,v,c]of entries){const b=document.createElement("button");
+    b.innerHTML=(c?`<span class="dot" style="--c:${c}"></span>`:"")+v;
+    b.setAttribute("aria-pressed",state[key]===k);
+    b.onclick=()=>{state[key]=k;after()};el.append(b)}
+}
+function add(k){if(!state.tray.includes(k))state.tray.push(k);tray();$("tray").showModal()}
+function tray(){
+  $("count").textContent=state.tray.length;
+  $("list").innerHTML=state.tray.length?"":'<p style="padding:16px 0">Your tray is empty. Add a piece from the collection.</p>';
+  for(const k of state.tray){const r=document.createElement("div");r.className="row";
+    r.innerHTML=`<span>${label(k)}<br><small>${detail(k)}</small></span><button>Remove</button>`;
+    r.lastChild.onclick=()=>{state.tray=state.tray.filter(x=>x!==k);tray()};$("list").append(r)}
+  $("msg").textContent="";$("wa").hidden=true;
+}
+const thumbs={};
+function grid(){
+  $("grid").innerHTML="";
+  for(const m in METALS){if(state.filter!=="all"&&state.filter!==m)continue;
+    for(const p in PIECES){if(state.kind!=="all"&&state.kind!==p)continue;const k=m+"-"+p,d=document.createElement("article");d.className="item";
+      d.innerHTML=`<button class="pic" data-k="${k}" aria-label="View ${label(k)} in 3D">${thumbs[k]?`<img alt="${label(k)}" src="${thumbs[k]}">`:""}</button><h3>${label(k)}</h3><small>${detail(k)}</small><button class="add">Add to tray</button>`;
+      d.querySelector(".pic").onclick=()=>{state.metal=m;state.piece=p;ui();scrollTo({top:0})};
+      d.querySelector(".add").onclick=()=>add(k);$("grid").append(d)}}
+}
+function ui(){
+  chips($("metals"),Object.entries(METALS).map(([k,v])=>[k,v.name,v.c]),"metal",ui);
+  chips($("pieces"),Object.entries(PIECES).map(([k,v])=>[k,v.name]),"piece",ui);
+  document.documentElement.style.setProperty("--metal",METALS[state.metal].c);
+  window.show3d?.();
+}
+const filters=()=>chips($("filter"),[["all","All metals"],...Object.entries(METALS).map(([k,v])=>[k,v.name,v.c])],"filter",()=>{filters();grid()});
+const kinds=()=>chips($("kind"),[["all","All ornaments"],...Object.entries(PIECES).map(([k,v])=>[k,v.name])],"kind",()=>{kinds();grid()});
+document.querySelectorAll("#occ button").forEach(b=>b.onclick=()=>{state.piece=b.dataset.p;if(!state.metal.match(/gold|rose/))state.metal="gold";ui();scrollTo({top:0})});
+$("addHero").onclick=()=>add(state.metal+"-"+state.piece);
+$("openTray").onclick=()=>{tray();$("tray").showModal()};
+$("closeTray").onclick=()=>$("tray").close();
+for(const f of["name","phone"]){$(f).value=state[f];$(f).oninput=e=>state[f]=e.target.value}
+$("send").onclick=async()=>{
+  if(!state.tray.length){$("msg").textContent="Add a piece to your tray first.";return}
+  if(!state.name.trim()||state.phone.replace(/\D/g,"").length<10){$("msg").textContent="Enter your name and a 10-digit phone number.";return}
+  const t=`Hello, I would like to order:\n${state.tray.map(k=>"- "+label(k)+" ("+detail(k)+")").join("\n")}\nName: ${state.name}\nPhone: ${state.phone}\nPlease share today's price.`;
+  let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}
+  $("msg").textContent=(ok?"Copied. Send this to the shop:\n\n":"Select and copy this message:\n\n")+t;
+  if(SHOP_WHATSAPP){$("wa").href="https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(t);$("wa").hidden=false}
+};
+document.querySelector('.logo').textContent=SHOP.name;document.title=SHOP.name+" Jewellery";
+ui();filters();kinds();grid();tray();
+for(const x of SHOP.photos||[]){const d=document.createElement("article");d.className="item";
+  const i=document.createElement("img"),h=document.createElement("h3"),t=document.createElement("small"),a=document.createElement("a");
+  i.src=x.file;i.alt=x.name;i.loading="lazy";h.textContent=x.name;t.textContent=x.detail||"";
+  a.className="btn";a.textContent="Ask on WhatsApp";a.target="_blank";a.rel="noopener";a.href="https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent("Hello, is this available? "+x.name);
+  d.append(i,h,t,a);$("photos").append(d);$("real").hidden=false}
+</script>
+
+<script>
+{
+const wa=t=>"https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(t);
+$("botName").textContent=SHOP.name+" assistant";
+$("wafab").href=wa("Hello, I am looking at your jewellery website and have a question.");
+$("wafab").onclick=()=>{if(!SHOP_WHATSAPP){$("toast").textContent="Shop number not added yet. WhatsApp will ask you to pick a contact.";setTimeout(()=>$("toast").textContent="",5000)}};
+$("openSignup").onclick=()=>$("signup").showModal();
+$("closeSignup").onclick=()=>$("signup").close();
+for(const k of["Name","Phone","City"]){const e=$("su"+k);e.value=state.su[k]||"";e.oninput=()=>state.su[k]=e.value}
+$("suForm").onsubmit=e=>{e.preventDefault();
+  const n=$("suName").value.trim(),ph=$("suPhone").value.replace(/\D/g,"");
+  if(!n||ph.length<10){$("suMsg").textContent="Enter your name and a 10-digit WhatsApp number.";return}
+  const t=`Hello, please sign me up.\nName: ${n}\nWhatsApp: ${ph}\nCity: ${$("suCity").value}\nSend new designs: ${$("suOk").checked?"Yes":"No"}`;
+  $("suMsg").textContent="Press send in WhatsApp to finish. If it did not open, copy this to the shop:\n\n"+t;
+  window.open(wa(t),"_blank","noopener")};
+
+const bubble=(text,me)=>{const p=document.createElement("p");if(me)p.className="me";p.textContent=text;$("log").append(p);$("log").scrollTop=1e6;return p};
+// Works everywhere: simple built-in answers
+function basic(q){q=q.toLowerCase();
+  if(/price|cost|rate/.test(q))return "Price depends on the day's metal rate, weight and making charge. Add the piece to your tray and send it to us for today's price.";
+  if(/750|18k|rose/.test(q))return "18K and rose gold are 75% pure gold (stamp 750). They are harder than 22K and hold small stones well.";
+  if(/916|925|950|purity|hallmark|carat|karat/.test(q))return "Gold here is listed as 22K (916), silver as 925 sterling and platinum as 950. Check the stamp on the piece before you pay.";
+  if(/order|buy|cart|tray/.test(q))return "Add pieces to My tray, enter your name and phone number, then copy the order message and send it on WhatsApp.";
+  if(/sign|register|join/.test(q))return "Press Sign up at the top, fill in your details and send the message on WhatsApp.";
+  return "I can help with price, purity, ordering and sign up. For delivery, returns or custom designs, please message the shop on WhatsApp."}
+let ai=null,busy=false;
+window.claude?.use?.("sample").then(x=>ai=x).catch(()=>{});
+const rules=()=>"You are the shop assistant on the website of "+SHOP.name+", a jewellery shop. Reply briefly in plain text, in the customer's language. Catalogue (metals: gold 22K 916, 18K gold and rose gold 750, silver 925, platinum 950): "+Object.values(PIECES).map(p=>p.name+" (grams "+Object.entries(p.g).map(([m,g])=>m+" "+g).join(", ")+")").join("; ")+". Weights are samples. You do not know prices, stock, delivery, returns, offers or the shop address: never invent them, ask the customer to message the shop on WhatsApp. To order: add to My tray and send the message on WhatsApp.";
+async function reply(q){
+  busy=true;bubble(q,true);state.chat.push({role:"user",content:q});
+  const p=bubble("Typing");let a;
+  if(ai){try{
+      const h=state.chat.slice(-9);if(h[0].role!=="user")h.shift();
+      h[0]={role:"user",content:rules()+"\n\nCustomer: "+h[0].content};
+      a=(await ai(h,{cache:false,onText:({text})=>p.textContent=text})).text
+    }catch(e){if(e.code==="not_granted")ai=null}}
+  a=a||basic(q);p.textContent=a;state.chat.push({role:"assistant",content:a});$("log").scrollTop=1e6;busy=false}
+bubble("Hello! Ask me about our ornaments, purity or how to order.");
+for(const m of state.chat)bubble(m.content,m.role==="user");
+const toggle=o=>{$("chat").hidden=!o;$("chatBtn").setAttribute("aria-expanded",o);if(o)$("q").focus()};
+$("chatBtn").onclick=()=>toggle($("chat").hidden);
+$("chatClose").onclick=()=>toggle(false);
+$("ask").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q||busy)return;$("q").value="";reply(q)};
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+const V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+// photo-studio lighting: a soft grey room with bright light panels for the metal to reflect
+function studio(bg,n,colors){
+ const s=new THREE.Scene();s.background=new THREE.Color(bg);
+ for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,a=i*2.4,q=Math.sqrt(1-y*y);
+  const panel=new THREE.Mesh(new THREE.PlaneGeometry(n>12?1.3:3.2,n>12?1.3:2),new THREE.MeshBasicMaterial({color:new THREE.Color(colors[i%colors.length]).multiplyScalar(3),side:THREE.DoubleSide}));
+  panel.position.set(Math.cos(a)*q*6,y*6,Math.sin(a)*q*6);panel.lookAt(0,0,0);s.add(panel)}
+ return s;
+}
+const mats={};
+for(const k in METALS)mats[k]=new THREE.MeshStandardMaterial({color:METALS[k].hex,metalness:1,roughness:METALS[k].rough});
+const gemMat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:0,flatShading:true,emissive:0x555c6b});
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
+const torus=(R,r,m)=>mesh(new THREE.TorusGeometry(R,r,48,220),m);
+const ballG=new THREE.SphereGeometry(1,40,28);
+const ball=(r,m,x,y,z)=>{const o=mesh(ballG,m,x,y,z);o.scale.setScalar(r);return o};
+const stone=(c,e)=>new THREE.MeshStandardMaterial({color:c,emissive:e,metalness:.7,roughness:.05,flatShading:true});
+const ruby=stone(0xe0114f,0x3a0014),emerald=stone(0x12a878,0x012e20);
+const pearl=new THREE.MeshPhysicalMaterial({color:0xfbf4ea,roughness:.25,metalness:0,clearcoat:1,sheen:1,sheenColor:0xffe6f0});
+const onyx=new THREE.MeshStandardMaterial({color:0x0c0c0e,roughness:.15,metalness:.4});
+const drop=(()=>{const s=new THREE.Shape();s.moveTo(0,.24);s.bezierCurveTo(.05,.1,.17,.02,.17,-.07);s.bezierCurveTo(.17,-.16,.09,-.2,0,-.2);s.bezierCurveTo(-.09,-.2,-.17,-.16,-.17,-.07);s.bezierCurveTo(-.17,.02,-.05,.1,0,.24);const g=new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:true,bevelThickness:.035,bevelSize:.03,bevelSegments:4,curveSegments:20});g.center();return g})();
+const gem=(s,m=gemMat)=>{const pts=[[0,-.75],[1,0],[1,.08],[.62,.4],[0,.4]].map(p=>new THREE.Vector2(p[0]*s,p[1]*s));return mesh(new THREE.LatheGeometry(pts,16),m)};
+
+const build={
+ haram(m){const g=new THREE.Group();
+  const c=new THREE.CatmullRomCurve3([V(-1.5,2.4,-.5),V(-1.35,.6,-.1),V(-.9,-1,.15),V(0,-1.45,.25),V(.9,-1,.15),V(1.35,.6,-.1),V(1.5,2.4,-.5)]);
+  g.add(mesh(new THREE.TubeGeometry(c,220,.04,10),m));
+  for(let i=0;i<=80;i++){const p=c.getPointAt(i/80);g.add(ball(.07,m,p.x,p.y,p.z))}
+  for(let i=1;i<=14;i++){const u=.08+i*.0575;if(Math.abs(u-.5)<.06)continue;const p=c.getPointAt(u),d=mesh(drop,m,p.x,p.y-.22,p.z+.06);d.rotation.z=Math.PI;d.scale.setScalar(.9);g.add(d,ball(.05,i%2?ruby:emerald,p.x,p.y-.2,p.z+.12))}
+  const f=new THREE.Group();f.position.set(0,-1.95,.3);
+  const disc=mesh(new THREE.CylinderGeometry(.42,.42,.06,48),m);disc.rotation.x=Math.PI/2;f.add(disc,mesh(new THREE.TorusGeometry(.44,.06,16,64),m));
+  const s=gem(.26,ruby);s.rotation.x=Math.PI/2;s.position.z=.06;f.add(s);
+  for(let j=0;j<18;j++){const b=j*Math.PI/9;f.add(ball(.06,m,Math.cos(b)*.56,Math.sin(b)*.56,0))}
+  for(const x of[-.62,.62]){const e=gem(.12,emerald);e.rotation.x=Math.PI/2;e.position.set(x,.32,.04);f.add(e,mesh(new THREE.TorusGeometry(.13,.035,10,32),m,x,.32,0))}
+  for(let i=-4;i<=4;i++){const a=-Math.PI/2+i*.17;f.add(ball(.075,pearl,Math.cos(a)*.72,Math.sin(a)*.72,0))}
+  g.add(f);return g},
+ mangalsutra(m){const g=new THREE.Group();
+  const c=new THREE.CatmullRomCurve3([V(-1.4,2.2,-.4),V(-1.2,.6,-.1),V(-.6,-.55,.1),V(0,-.8,.2),V(.6,-.55,.1),V(1.2,.6,-.1),V(1.4,2.2,-.4)]);
+  for(const k of[1,.94]){for(let i=0;i<=110;i++){const p=c.getPointAt(i/110);const gold=i%11==0;g.add(ball(gold?.065:.045,gold?m:onyx,p.x*k,p.y-(1-k)*1.3,p.z))}}
+  const md=m.clone();md.side=THREE.DoubleSide;
+  for(const x of[-.3,.3]){const v=mesh(new THREE.SphereGeometry(.27,40,20,0,Math.PI*2,0,Math.PI/2),md,x,-1.3,.25);v.rotation.x=Math.PI/2;g.add(v,mesh(new THREE.TorusGeometry(.27,.03,10,48),m,x,-1.3,.25));const s=gem(.07,ruby);s.rotation.x=Math.PI/2;s.position.set(x,-1.3,.55);g.add(s)}
+  g.add(ball(.08,m,0,-.92,.22),mesh(new THREE.TorusGeometry(.12,.035,10,32),m,0,-1.0,.22));
+  return g},
+ kada(m){const g=new THREE.Group();
+  const pr=[[1.6,-.42],[1.78,-.42],[1.86,-.3],[1.88,-.15],[1.84,0],[1.88,.15],[1.86,.3],[1.78,.42],[1.6,.42],[1.6,-.42]].map(p=>new THREE.Vector2(...p));
+  const md=m.clone();md.side=THREE.DoubleSide;g.add(mesh(new THREE.LatheGeometry(pr,140),md));
+  for(let i=0;i<24;i++){const a=i*Math.PI/12,u=new THREE.Group();u.rotation.y=a;
+   const s=gem(.11,i%2?emerald:ruby);s.rotation.x=Math.PI/2;s.position.z=1.9;u.add(s,mesh(new THREE.TorusGeometry(.12,.03,10,28),m,0,0,1.88));
+   for(const y of[-.3,.3])u.add(ball(.045,m,0,y,1.87));g.add(u)}
+  g.rotation.x=.55;return g},
+ nath(m){const g=new THREE.Group();const R=1.05;
+  g.add(torus(R,.035,m));
+  for(let i=0;i<11;i++){const a=-Math.PI*.85+i*Math.PI*.07;g.add(ball(.075,pearl,Math.cos(a)*R,Math.sin(a)*R,0))}
+  const fl=new THREE.Group();fl.position.set(Math.cos(.5)*R,Math.sin(.5)*R,.05);const s=gem(.16,ruby);s.rotation.x=Math.PI/2;fl.add(s);
+  for(let j=0;j<8;j++){const b=j*Math.PI/4;fl.add(ball(.06,j%2?m:pearl,Math.cos(b)*.24,Math.sin(b)*.24,0))}
+  g.add(fl);
+  const ch=new THREE.CatmullRomCurve3([V(Math.cos(2.2)*R,Math.sin(2.2)*R),V(-1.4,.2,-.2),V(-1.7,1.3,-.3)]);
+  for(let i=0;i<=22;i++){const p=ch.getPointAt(i/22);g.add(ball(i%3?.04:.06,i%3?m:pearl,p.x,p.y,p.z))}
+  for(let i=-2;i<=2;i++)g.add(ball(.05,m,i*.12,-R-.08-Math.abs(i)*-.02,0),ball(.06,ruby,i*.12,-R-.2,0));
+  return g},
+ chain(m){const g=new THREE.Group();
+  const c=new THREE.CatmullRomCurve3([V(-1.6,2.3,-.4),V(-1.3,.4,-.1),V(-.7,-.85,.1),V(0,-1.15,.2),V(.7,-.85,.1),V(1.3,.4,-.1),V(1.6,2.3,-.4)]);
+  for(let i=0;i<=96;i++){const u=i/96,l=mesh(new THREE.TorusGeometry(.1,.032,12,32),m);l.scale.set(1.4,1,1);l.position.copy(c.getPointAt(u));
+   l.quaternion.setFromUnitVectors(V(1,0),c.getTangentAt(u));if(i%2)l.rotateX(Math.PI/2);g.add(l)}
+  const h=new THREE.Shape();h.moveTo(0,-.35);h.bezierCurveTo(-.55,0,-.35,.4,0,.18);h.bezierCurveTo(.35,.4,.55,0,0,-.35);
+  const hg=new THREE.ExtrudeGeometry(h,{depth:.06,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:5,curveSegments:24});hg.center();
+  g.add(mesh(hg,m,0,-1.55,.25),mesh(new THREE.TorusGeometry(.1,.03,10,28),m,0,-1.22,.22));
+  const s=gem(.09);s.rotation.x=Math.PI/2;s.position.set(0,-1.52,.36);g.add(s);
+  return g},
+ ring(m){const g=new THREE.Group();g.add(torus(1.15,.13,m));
+  const s=gem(.52);s.position.y=1.72;g.add(s);
+  g.add(mesh(new THREE.CylinderGeometry(.3,.14,.3,24),m,0,1.33,0));
+  for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),z=Math.sin(a);
+   const curve=new THREE.CatmullRomCurve3([V(c*.14,1.3,z*.14),V(c*.46,1.58,z*.46),V(c*.5,1.77,z*.5)]);
+   g.add(mesh(new THREE.TubeGeometry(curve,16,.045,10),m),ball(.065,m,c*.5,1.78,z*.5))}
+  for(let i=1;i<=6;i++)for(const d of[-1,1]){const a=Math.PI/2+d*(.24+i*.13),x=Math.cos(a)*1.27,y=Math.sin(a)*1.27;
+   const t=gem(.075);t.position.set(x,y,0);t.rotation.z=a-Math.PI/2;g.add(t)}
+  g.position.y=-.3;return g},
+ jhumka(m){const g=new THREE.Group();
+  for(const x of[-1,1]){const e=new THREE.Group();
+   const dome=[[.86,-.62],[.84,-.5],[.72,-.42],[.68,-.1],[.5,.22],[.22,.4],[0,.45]].map(p=>new THREE.Vector2(...p));
+   const md=m.clone();md.side=THREE.DoubleSide;e.add(mesh(new THREE.LatheGeometry(dome,64),md));
+   for(const[r,y]of[[.85,-.58],[.7,-.3],[.55,.14]]){const t=torus(r,.035,m);t.rotation.x=Math.PI/2;t.position.y=y;e.add(t)}
+   for(let i=0;i<20;i++){const a=i*Math.PI/10,c=Math.cos(a)*.85,z=Math.sin(a)*.85;
+    e.add(mesh(new THREE.CylinderGeometry(.012,.012,.18,6),m,c,-.7,z),ball(.075,m,c,-.83,z))}
+   e.add(ball(.14,m,0,.55,0),torus(.14,.035,m));e.children.at(-1).position.y=.75;
+   const top=torus(.34,.07,m);top.position.y=1.24;const s=gem(.24);s.rotation.x=Math.PI/2;s.position.set(0,1.24,.05);e.add(top,s);
+   e.position.x=x*1.08;e.scale.setScalar(.96);g.add(e)}
+  g.position.y=-.2;return g},
+ bangle(m){const g=new THREE.Group();g.add(torus(1.7,.1,m));
+  for(const z of[-.24,.24]){const t=torus(1.7,.055,m);t.position.z=z;g.add(t)}
+  for(let i=0;i<64;i++){const a=i*Math.PI/32,c=Math.cos(a),s=Math.sin(a);
+   for(const z of[-.13,.13])g.add(ball(.06,m,c*1.73,s*1.73,z));
+   if(i%4==0){const q=gem(.11);q.position.set(c*1.82,s*1.82,0);q.rotation.z=a-Math.PI/2;g.add(q)}}
+  g.rotation.x=-.35;return g},
+ necklace(m){const g=new THREE.Group();
+  const c=new THREE.CatmullRomCurve3([V(-1.7,1.8,-.5),V(-1.45,.2,-.1),V(-.8,-.75,.15),V(0,-1.05,.25),V(.8,-.75,.15),V(1.45,.2,-.1),V(1.7,1.8,-.5)]);
+  g.add(mesh(new THREE.TubeGeometry(c,200,.05,12),m));
+  for(let i=0;i<=60;i++){const p=c.getPointAt(i/60);g.add(ball(.085,m,p.x,p.y,p.z))}
+  for(let i=-5;i<=5;i++){const p=c.getPointAt(.5+i*.055),k=1-Math.abs(i)*.11;
+   const s=gem(.2*k,i%2?emerald:ruby);s.rotation.x=Math.PI/2;s.position.set(p.x,p.y-.33*k,p.z+.05);
+   const r=torus(.22*k,.04,m);r.position.copy(s.position);g.add(s,r,ball(.07*k,m,p.x,p.y-.64*k,p.z+.05))}
+  g.position.y=-.05;return g},
+ bracelet(m){const g=new THREE.Group();
+  for(let i=0;i<30;i++){const a=i*Math.PI/15,x=Math.cos(a)*1.65,y=Math.sin(a)*1.65;
+   const s=gem(.14,i%3?gemMat:emerald);s.rotation.x=Math.PI/2;s.position.set(x,y,.06);
+   const r=torus(.155,.04,m);r.position.set(x,y,0);
+   const b=a+Math.PI/30;g.add(s,r,ball(.06,m,Math.cos(b)*1.65,Math.sin(b)*1.65,0))}
+  g.rotation.x=-.6;return g},
+ hoops(m){const g=new THREE.Group();
+  for(const x of[-1,1]){const h=torus(.82,.13,m);h.position.set(x*1.05,-.2,0);h.rotation.y=x*.35;g.add(h);
+   for(let i=-4;i<=4;i++){const a=-Math.PI/2+i*.2,q=gem(.085);q.rotation.x=Math.PI/2;q.position.set(Math.cos(a)*.82,Math.sin(a)*.82,.13);h.add(q)}
+   g.add(ball(.14,m,x*1.05,.68,0))}
+  return g},
+ tikka(m){const g=new THREE.Group();
+  for(let i=0;i<18;i++){const l=torus(.08,.024,m);l.position.y=.55+i*.11;if(i%2)l.rotation.y=Math.PI/2;g.add(l)}
+  const s=gem(.34,ruby);s.rotation.x=Math.PI/2;s.position.set(0,-.3,.05);g.add(s,mesh(new THREE.TorusGeometry(.4,.09,20,80),m,0,-.3,0));
+  for(let i=0;i<18;i++){const a=i*Math.PI/9;g.add(ball(.09,m,Math.cos(a)*.58,-.3+Math.sin(a)*.58,0))}
+  g.add(ball(.14,m,0,.42,0));
+  for(let i=-2;i<=2;i++){const y=-1.12+Math.abs(i)*.08;g.add(ball(.05,m,i*.2,y+.14,0),ball(.1,m,i*.2,y,0))}
+  return g},
+ choker(m){const g=new THREE.Group();
+  const c=new THREE.CatmullRomCurve3([V(-2,.95,-.7),V(-1.3,.15,0),V(0,-.25,.3),V(1.3,.15,0),V(2,.95,-.7)]);
+  for(const dy of[.3,-.02]){const row=new THREE.CatmullRomCurve3(c.getSpacedPoints(20).map(p=>V(p.x,p.y+dy,p.z)));
+   g.add(mesh(new THREE.TubeGeometry(row,160,.035,10),m));for(const p of row.getSpacedPoints(64))g.add(ball(.07,m,p.x,p.y,p.z))}
+  for(let i=0;i<=16;i++){const p=c.getPointAt(i/16),k=1-Math.abs(i-8)*.04,z=p.z+.08;
+   g.add(mesh(new THREE.TorusGeometry(.13*k,.035,12,32),m,p.x,p.y+.14,z));
+   const s=gem(.1*k,i%2?emerald:ruby);s.rotation.x=Math.PI/2;s.position.set(p.x,p.y+.14,z);g.add(s);
+   for(let j=0;j<6;j++){const a=j*Math.PI/3;g.add(ball(.045*k,m,p.x+Math.cos(a)*.18*k,p.y+.14+Math.sin(a)*.18*k,z))}
+   const len=.2+.3*k*k*(1-Math.abs(i-8)/10);
+   g.add(mesh(new THREE.CylinderGeometry(.012,.012,len,6),m,p.x,p.y-len/2,z),ball(.09*k,m,p.x,p.y-len-.05,z))}
+  g.position.y=-.1;g.scale.setScalar(.95);return g},
+ kasu(m){const g=new THREE.Group();
+  const coin=(x,y,z,r)=>{const face=m.clone();face.roughness=.35;const cut=m.clone();cut.color.multiplyScalar(.45);const d=mesh(new THREE.CylinderGeometry(r,r,.035,32),face,x,y,z);d.rotation.x=Math.PI/2;
+   g.add(d,mesh(new THREE.TorusGeometry(r*.88,r*.1,10,40),cut,x,y,z+.025),mesh(new THREE.TorusGeometry(r*.52,r*.09,8,32),cut,x,y,z+.025),ball(r*.24,cut,x,y,z+.02))};
+  [[1.35,.35,15],[1.75,-1.35,23]].forEach(([w,low,n],row)=>{
+   const c=new THREE.CatmullRomCurve3([V(-w,1.9,-.4),V(-w*.85,(1.9+low)/2-.25,0),V(0,low,.2),V(w*.85,(1.9+low)/2-.25,0),V(w,1.9,-.4)]);
+   g.add(mesh(new THREE.TubeGeometry(c,160,.04,10),m));
+   for(let i=1;i<n;i++){const p=c.getPointAt(i/n);coin(p.x,p.y-.13,p.z+(i%2)*.07,.14+row*.015)}});
+  coin(0,-1.72,.3,.3);const s=gem(.12,ruby);s.rotation.x=Math.PI/2;s.position.set(0,-1.72,.38);g.add(s);
+  return g},
+ vaddanam(m){const g=new THREE.Group(),R=1.85;
+  for(const y of[-.27,.27]){const t=torus(R,.06,m);t.rotation.x=Math.PI/2;t.position.y=y;g.add(t)}
+  const band=m.clone();band.side=THREE.DoubleSide;g.add(mesh(new THREE.CylinderGeometry(R-.03,R-.03,.5,120,1,true),band));
+  for(let i=0;i<28;i++){const a=i*Math.PI/14,u=new THREE.Group();u.position.set(Math.sin(a)*R,0,Math.cos(a)*R);u.rotation.y=a;
+   u.add(torus(.17,.04,m));const s=gem(.12,i%2?emerald:ruby);s.rotation.x=Math.PI/2;u.add(s);
+   for(let j=0;j<8;j++){const b=j*Math.PI/4;u.add(ball(.038,m,Math.cos(b)*.22,Math.sin(b)*.22,.02))}
+   u.add(ball(.08,m,0,-.42,0));g.add(u)}
+  const f=new THREE.Group();f.position.set(0,0,R+.08);f.add(mesh(new THREE.TorusGeometry(.48,.09,20,64),m),torus(.3,.05,m));
+  const s=gem(.25,ruby);s.rotation.x=Math.PI/2;f.add(s);
+  for(let j=0;j<16;j++){const b=j*Math.PI/8;f.add(ball(.075,m,Math.cos(b)*.62,Math.sin(b)*.62,0))}
+  for(let i=-3;i<=3;i++){const len=.55-Math.abs(i)*.09;f.add(mesh(new THREE.CylinderGeometry(.012,.012,len,6),m,i*.17,-.6-len/2,0),ball(.085,m,i*.17,-.62-len,0))}
+  g.add(f);g.rotation.x=.3;g.position.y=.25;return g},
+ pendant(m){const g=new THREE.Group();
+  const pts=[];for(let i=0;i<=40;i++){const t=i/40*Math.PI*2;pts.push(V(.95*Math.sin(t)*Math.sin(t/2),-.55+Math.cos(t)*1.0))}
+  g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.slice(0,-1),true),200,.1,20,true),m));
+  const s=gem(.46);s.rotation.x=Math.PI/2;s.position.set(0,-1,0);g.add(s);
+  const bail=torus(.2,.055,m);bail.position.y=.62;bail.rotation.y=.5;g.add(bail);
+  const c=new THREE.CatmullRomCurve3([V(-1.9,2.3,-.4),V(-.9,1.3,-.1),V(0,.8),V(.9,1.3,-.1),V(1.9,2.3,-.4)]);
+  for(let i=0;i<=54;i++){const u=i/54,l=torus(.075,.022,m),tan=c.getTangentAt(u);l.position.copy(c.getPointAt(u));
+   l.quaternion.setFromUnitVectors(V(1,0),tan);if(i%2)l.rotateX(Math.PI/2);g.add(l)}
+  g.position.y=-.1;return g}
+};
+
+// centre a piece and measure it, so it can be sized to stay inside its arch
+function fit(o){
+ o.updateMatrixWorld(true);
+ const c=new THREE.Box3().setFromObject(o,true).getCenter(new THREE.Vector3()),v=new THREE.Vector3();let R=0;
+ o.traverse(n=>{const a=n.geometry?.attributes.position;if(a)for(let i=0;i<a.count;i++)R=Math.max(R,v.fromBufferAttribute(a,i).applyMatrix4(n.matrixWorld).distanceTo(c))});
+ o.position.sub(c);return R;
+}
+function makeRenderer(canvas){
+ const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!canvas});
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.outputColorSpace=THREE.SRGBColorSpace;
+ const scene=new THREE.Scene(),p=new THREE.PMREMGenerator(r);
+ scene.environment=p.fromScene(studio(0x8a8588,11,[0xffffff,0xfff1dc,0xe8f0ff]),.02).texture;
+ const sparkle=p.fromScene(studio(0x666a75,70,[0xffffff,0xbcd6ff,0xffffff,0xffd9ec,0xfff0c8]),0).texture;
+ scene.userData.sparkle=sparkle;
+ const key=new THREE.DirectionalLight(0xfff0dd,2.2);key.position.set(3,4,5);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xffe2a8,1.4);rim.position.set(-4,2,-3);scene.add(rim);
+ scene.add(new THREE.HemisphereLight(0xfff6e0,0x2a1a08,.35));
+ const cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,.7,9.5);cam.lookAt(0,0,0);
+ return{r,scene,cam};
+}
+try{
+ const main=makeRenderer($("view")),holder=new THREE.Group();main.scene.add(holder);
+ const spark=new THREE.PointLight(0xffffff,12);main.scene.add(spark);
+ let radius=2,ry=.2,rx=0,drag=null,current="";
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ window.show3d=()=>{const k=state.metal+"-"+state.piece;if(k===current)return;current=k;
+  holder.clear();const o=build[state.piece](mats[state.metal]);radius=fit(o);holder.add(o);ry=.2;rx=0};
+ show3d();
+ const c=$("view");
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx=Math.max(-.8,Math.min(.8,rx+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]};
+ c.onpointerup=c.onpointercancel=()=>drag=null;
+ c.onkeydown=e=>{const d={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(d){e.preventDefault();ry+=d[0];rx+=d[1]}};
+  main.r.setAnimationLoop(t=>{
+  if(gemMat.envMap!==main.scene.userData.sparkle){gemMat.envMap=main.scene.userData.sparkle;gemMat.needsUpdate=true}
+  const w=c.clientWidth,h=c.clientHeight;
+  const pr=Math.min(Math.max(devicePixelRatio,1)*1.5,3);
+  if(c.width!==Math.floor(w*pr)){main.r.setPixelRatio(pr);main.r.setSize(w,h,false)}
+  main.cam.aspect=w/h;main.cam.position.z=Math.max(9.5,9/(w/h));main.cam.updateProjectionMatrix();
+  const half=main.cam.position.length()*Math.tan(main.cam.fov*Math.PI/360);
+  holder.scale.setScalar(.82*Math.min(half,half*w/h)/radius);
+  holder.rotation.set(rx,ry+(drag||still?0:Math.sin(t*.0007)*.55),0);
+  spark.position.set(Math.sin(t*.001)*3,2,3);
+  main.r.render(main.scene,main.cam)});
+ // product pictures are rendered from the same 3D models
+ const off=makeRenderer();off.r.setPixelRatio(1);off.r.setSize(800,800,false);off.cam.position.set(0,.6,8.2);off.cam.lookAt(0,0,0);
+ const offGem=gemMat.clone();offGem.envMap=off.scene.userData.sparkle;
+ const queue=Object.keys(METALS).flatMap(m=>Object.keys(PIECES).map(p=>[m,p])).sort((a,b)=>(b[0]===state.filter)-(a[0]===state.filter));
+ const next=()=>{const item=queue.shift();if(!item){off.r.dispose();return}
+  const[m,p]=item,o=build[p](mats[m]),w=new THREE.Group();w.scale.setScalar(1.85/fit(o));w.add(o);o.traverse(n=>{if(n.material===gemMat)n.material=offGem});w.rotation.y=["jhumka","choker","kasu","haram","mangalsutra","chain"].includes(p)?.15:.45;
+  off.scene.add(w);off.r.render(off.scene,off.cam);thumbs[m+"-"+p]=off.r.domElement.toDataURL("image/webp",.92);off.scene.remove(w);
+  const pic=document.querySelector(`[data-k="${m}-${p}"]`);if(pic){const img=new Image();img.alt=label(m+"-"+p);img.src=thumbs[m+"-"+p];pic.replaceChildren(img)}
+  setTimeout(next,16)};
+ next();
+}catch(e){$("hint").textContent="3D view is not available on this device. You can still browse and order below.";console.error(e)}
+</script>
+</body>
+</html>
