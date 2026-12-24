@@ -9,7 +9,7 @@
 <title>Swarna Nagalu Jewellery</title>
 <meta name="claude:search" content="A jewellery shop website for traditional South Indian gold jewellery, under a sample brand name. Campaign photos of models wearing the jewellery, live gold rates, a collection with weights and prices, a tray, an assistant and WhatsApp ordering.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Noto+Serif+Telugu:wght@500&display=swap">
 <style>
 :root{--bg:#fbf6ee;--panel:#fffcf7;--ink:#2a1610;--muted:#5e4636;--rani:#7a1426;--teal:#3a0a14;--wine:#2a0710;--gold:#c9a45c;--gold2:#ecd29a;--metal:#e8b85e;--line:rgba(42,22,16,.14);
  --gg:linear-gradient(135deg,#8c6a2a,#d9b25f 30%,#f6e3b0 50%,#c99a3e 70%,#8c6a2a);--velvet:radial-gradient(ellipse at 50% 40%,#6b1a2b,#33070f 62%,#180308)}
@@ -45,10 +45,21 @@ button,.btn{cursor:pointer;background:none;border:1px solid var(--line);border-r
 <body>
 <div class="grain" aria-hidden="true"></div>
 <style>
-.intro{position:fixed;inset:0;z-index:50;background:#12030a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;animation:introOut 1s ease 2.1s forwards;pointer-events:none}
-.intro b{font:700 clamp(26px,5vw,54px) Cinzel,serif;letter-spacing:.3em;color:transparent;background:var(--gg);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 2.2s ease forwards;opacity:0}
-.intro i{width:0;height:1px;background:linear-gradient(90deg,transparent,#d9b25f,transparent);animation:line 1.6s ease .3s forwards}
-.intro small{font:500 12px Jost,sans-serif;letter-spacing:.5em;color:#d9b25f;opacity:0;animation:fade 1s ease .8s forwards}
+.intro{position:fixed;inset:0;z-index:50;background:#060102;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;animation:introOut 1.1s ease 2.7s forwards;pointer-events:none;overflow:hidden}
+.intro::before{content:"";position:absolute;width:120vmax;height:120vmax;background:radial-gradient(circle,rgba(217,178,95,.2),rgba(122,20,38,.12) 30%,transparent 58%);opacity:0;animation:glow 3.6s ease-out .1s forwards}
+@keyframes glow{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:.8;transform:scale(1.1)}}
+.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 0 9vh,transparent 9vh calc(100% - 9vh),#000 calc(100% - 9vh))}
+.intro>*{position:relative;z-index:1}
+.intro em{font:italic 500 clamp(13px,1.6vw,17px) 'Playfair Display',serif;color:#cfae6c;letter-spacing:.2em;opacity:0;animation:rise 1.2s ease .15s forwards}
+.intro .t{display:flex;font:700 clamp(24px,5.4vw,64px)/1.1 Cinzel,serif;letter-spacing:.24em;margin-right:-.24em;position:relative;animation:push 3.8s linear forwards}
+.intro .t span{display:inline-block;color:transparent;background:linear-gradient(100deg,transparent 44%,rgba(255,251,235,.95) 50%,transparent 56%) 100% 0/700% 100% no-repeat,linear-gradient(180deg,#fff4d4 8%,#ecc977 42%,#a8762a 54%,#f3d791 88%);-webkit-background-clip:text;background-clip:text;opacity:0;filter:blur(14px);transform:translateY(.3em) scale(1.35);animation:letter 1.15s cubic-bezier(.2,.7,.2,1) calc(.45s + var(--i)*.075s) forwards,gleam 1s ease-in-out calc(1.75s + var(--i)*.06s) forwards}
+@keyframes letter{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes gleam{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+@keyframes push{to{transform:scale(1.07)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:.95;transform:none}}
+.intro .te{font:500 clamp(17px,2.2vw,26px) 'Noto Serif Telugu',serif;color:#d9b25f;letter-spacing:.12em;opacity:0;animation:rise 1.1s ease 1.45s forwards}
+.intro i{width:0;height:1px;background:linear-gradient(90deg,transparent,#d9b25f,transparent);animation:line 1.4s ease 1.5s forwards}
+.intro small{font:500 12px Jost,sans-serif;letter-spacing:.5em;color:#d9b25f;opacity:0;animation:fade 1s ease 1.9s forwards}
 @keyframes shine{0%{opacity:0;letter-spacing:.6em;background-position:100% 0}60%{opacity:1}100%{opacity:1;letter-spacing:.3em;background-position:0 0}}
 @keyframes line{to{width:min(420px,70vw)}}@keyframes fade{to{opacity:.9}}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
@@ -76,7 +87,7 @@ header a.nav:hover{color:#9a6f1c}
 @media(max-width:960px){.navl,.util .l,.util .r{display:none}header .wrap{grid-template-columns:auto 1fr;height:70px}.brand{align-items:flex-start;text-align:left}.brand svg{display:none}.logo{font-size:21px;letter-spacing:.1em}.cats .wrap{justify-content:flex-start}}
 @media(max-width:480px){.logo{font-size:17px;letter-spacing:.06em}.brand small{letter-spacing:.25em;font-size:9px}#openSignup,.navr .findStore{display:none}#openTray{white-space:nowrap}#rateBar{font-size:11.5px}.herox .eyebrow{letter-spacing:.18em}}
 </style>
-<div class="intro" aria-hidden="true"><b>SWARNA NAGALU</b><i></i><small>FINE GOLD JEWELLERY</small></div>
+<div class="intro" aria-hidden="true"><em>A legacy in gold</em><b class="t"><span style="--i:0">S</span><span style="--i:1">W</span><span style="--i:2">A</span><span style="--i:3">R</span><span style="--i:4">N</span><span style="--i:5">A</span><span style="--i:6">&nbsp;</span><span style="--i:7">N</span><span style="--i:8">A</span><span style="--i:9">G</span><span style="--i:10">A</span><span style="--i:11">L</span><span style="--i:12">U</span></b><span class="te">స్వర్ణ నగలు</span><i></i><small>FINE GOLD JEWELLERY</small></div>
 <div class="util"><div class="wrap">
   <div class="l"><a id="telLink" href="tel:+919317142434"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a11 11 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg><span id="telText">+91 93171 42434</span></a><a id="vcLink" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Video call shopping</a></div>
   <div id="rateBar">BIS hallmarked gold &middot; Priced at today's rate</div>
