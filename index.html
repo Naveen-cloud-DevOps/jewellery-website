@@ -212,9 +212,9 @@ footer{padding-bottom:150px!important}
 <script>
 const SHOP=window.SHOP||{name:"Swarna Nagalu",whatsapp:"919317142434",sample:true,photos:[]};
 const SHOP_WHATSAPP=String(SHOP.whatsapp||"").replace(/\D/g,"");
-const METALS={gold:{name:"22K Gold",stamp:"22K (916)",c:"#e8b85e",hex:0xf5c15c,rough:.2},
- gold18:{name:"18K Gold",stamp:"18K (750)",c:"#e2c27a",hex:0xf0cd85,rough:.2,w:.93},
- rose:{name:"Rose gold",stamp:"18K (750) rose",c:"#e7a68a",hex:0xf2b096,rough:.2,w:.93},
+const METALS={gold:{name:"22K Gold",stamp:"22K (916)",c:"#e8b85e",hex:0xeebf66,rough:.2},
+ gold18:{name:"18K Gold",stamp:"18K (750)",c:"#e2c27a",hex:0xebca88,rough:.2,w:.93},
+ rose:{name:"Rose gold",stamp:"18K (750) rose",c:"#e7a68a",hex:0xecad94,rough:.2,w:.93},
  silver:{name:"Silver",stamp:"925 sterling",c:"#e3e6ea",hex:0xe8eaee,rough:.2},
  platinum:{name:"Platinum",stamp:"950",c:"#b9c6d6",hex:0xd3d9e3,rough:.12}};
 const PIECES={haram:{name:"Temple haram",g:{gold:62,silver:52,platinum:86}},
@@ -456,7 +456,7 @@ function studio(bg,n,colors){
  return s;
 }
 const mats={};
-for(const k in METALS)mats[k]=new THREE.MeshPhysicalMaterial({color:METALS[k].hex,metalness:1,roughness:METALS[k].rough,clearcoat:.5,clearcoatRoughness:.05,envMapIntensity:1.6});
+for(const k in METALS)mats[k]=new THREE.MeshPhysicalMaterial({color:METALS[k].hex,metalness:1,roughness:METALS[k].rough,clearcoat:.5,clearcoatRoughness:.05,envMapIntensity:1.52});
 const gemMat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:0,flatShading:true,emissive:0x555c6b});
 const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
 const torus=(R,r,m)=>mesh(new THREE.TorusGeometry(R,r,48,220),m);
@@ -619,7 +619,7 @@ function fit(o){
 }
 function makeRenderer(canvas){
  const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!canvas});
- r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.03;r.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene(),p=new THREE.PMREMGenerator(r);
  scene.environment=p.fromScene(studio(0x8a8588,11,[0xffffff,0xfff1dc,0xe8f0ff]),.02).texture;
  const sparkle=p.fromScene(studio(0x666a75,70,[0xffffff,0xbcd6ff,0xffffff,0xffd9ec,0xfff0c8]),0).texture;
