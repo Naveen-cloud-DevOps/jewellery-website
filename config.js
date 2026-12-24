@@ -13,6 +13,17 @@ window.SHOP = {
     silver: 160,
     platinum: 5678
   },
+  // FIND A STORE: fill these in and the "Find a store" section shows them.
+  store: {
+    address: "",   // e.g. "12-3-45, Main Road, Vijayawada, Andhra Pradesh 520001"
+    hours: "",     // e.g. "Mon-Sat 10:00 AM - 8:30 PM, Sun 11:00 AM - 7:00 PM"
+    map: ""        // optional: your Google Maps link
+  },
+  // MODELS WEARING THE JEWELLERY: put photos in images/models/ and list them here.
+  // collection: "bridal", "temple" or "daily" also uses the photo on that collection banner.
+  models: [
+    // { file: "images/models/bridal.jpg", name: "Bridal choker and vaddanam", collection: "bridal" },
+  ],
   photos: [
     // Put your photos in an "images" folder next to this file, then list them:
     // { file: "images/necklace1.jpg", name: "Lakshmi necklace", detail: "22K, 32 g" },

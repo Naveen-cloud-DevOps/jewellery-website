@@ -1,3 +1,5 @@
 _test.html
 *.log
 Screenshot*.png
+/images*.jpg
+/images (*).jpg
