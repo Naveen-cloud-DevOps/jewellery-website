@@ -171,15 +171,20 @@ dialog#signup{margin:auto;height:fit-content;border-radius:18px;border:1px solid
 .float>*{box-shadow:0 6px 18px rgba(61,10,36,.28);font-weight:500}
 @media(max-width:640px){.float{flex-direction:row;right:10px;bottom:10px}.float>*{padding:8px 14px;font-size:14px}#chat{bottom:64px}}
 #wafab{background:#0b6b3a;border-color:#0b6b3a;color:#fff}
-#chat{position:fixed;right:16px;bottom:130px;z-index:7;width:min(360px,calc(100% - 32px));height:min(480px,calc(100vh - 160px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(61,10,36,.3);overflow:hidden}
+#chat{position:fixed;right:16px;bottom:130px;z-index:7;width:min(400px,calc(100% - 32px));height:min(600px,calc(100vh - 160px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(61,10,36,.3);overflow:hidden}
 #chat[hidden]{display:none}
 #chat .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--teal);color:var(--gold2)}
 #chat .top button{color:#fff;border-color:rgba(255,255,255,.35);padding:4px 14px}
-#log{flex:1;overflow:auto;padding:12px;font-size:15px}
+#log{flex:1;overflow:auto;padding:12px;font-size:14.5px;line-height:1.5}
 #log p{margin-bottom:8px;padding:8px 12px;border-radius:12px;background:var(--bg);white-space:pre-wrap;max-width:88%}
 #log p.me{margin-left:auto;background:var(--rani);color:#fff}
 #ask{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 #ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:40px;padding:8px 14px;background:#fff}
+#log .acts{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+#log .acts button{padding:5px 12px;font-size:13px;border-color:rgba(160,114,26,.5);background:#fff;color:#7a5410;font-weight:500}
+#log .acts button:hover{background:#fbf1d8}
+#log p.typing{display:inline-flex;gap:4px;padding:12px 14px}#log p.typing i{width:7px;height:7px;border-radius:50%;background:#a0721a;opacity:.4;animation:tp 1s infinite}
+#log p.typing i:nth-child(2){animation-delay:.15s}#log p.typing i:nth-child(3){animation-delay:.3s}@keyframes tp{50%{opacity:1;transform:translateY(-3px)}}
 #toast{position:fixed;left:16px;bottom:16px;z-index:8;max-width:min(320px,60%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px}
 #toast:empty{display:none}
 footer{padding-bottom:150px!important}
@@ -199,7 +204,7 @@ footer{padding-bottom:150px!important}
 <div id="chat" hidden role="dialog" aria-label="Shop assistant">
   <div class="top"><span id="botName">Shop assistant</span><button id="chatClose">Close</button></div>
   <div id="log" aria-live="polite"></div>
-  <form id="ask"><input id="q" placeholder="Ask about purity, orders, designs" aria-label="Your question" autocomplete="off"><button class="solid">Send</button></form>
+  <form id="ask"><input id="q" placeholder="e.g. price of haram in 18K, under 1 lakh" aria-label="Your question" autocomplete="off"><button class="solid">Send</button></form>
 </div>
 <div id="toast" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -320,34 +325,114 @@ $("suForm").onsubmit=e=>{e.preventDefault();
   $("suMsg").textContent="Press send in WhatsApp to finish. If it did not open, copy this to the shop:\n\n"+t;
   window.open(wa(t),"_blank","noopener")};
 
-const bubble=(text,me)=>{const p=document.createElement("p");if(me)p.className="me";p.textContent=text;$("log").append(p);$("log").scrollTop=1e6;return p};
-// Works everywhere: simple built-in answers
-function basic(q){q=q.toLowerCase();
-  if(/price|cost|rate/.test(q)&&R.gold22)return "Today ("+(R.date||"")+") 22K gold is "+inr(R.gold22)+" per gram"+(R.silver?", silver "+inr(R.silver)+" per gram":"")+(R.platinum?", platinum "+inr(R.platinum)+" per gram":"")+". Making charges and 3% GST are added. Send your tray on WhatsApp for the final price.";
-  if(/price|cost|rate/.test(q))return "Price depends on the day's metal rate, weight and making charge. Add the piece to your tray and send it to us for today's price.";
-  if(/750|18k|rose/.test(q))return "18K and rose gold are 75% pure gold (stamp 750). They are harder than 22K and hold small stones well.";
-  if(/916|925|950|purity|hallmark|carat|karat/.test(q))return "Gold here is listed as 22K (916), silver as 925 sterling and platinum as 950. Check the stamp on the piece before you pay.";
-  if(/order|buy|cart|tray/.test(q))return "Add pieces to My tray, enter your name and phone number, then copy the order message and send it on WhatsApp.";
-  if(/sign|register|join/.test(q))return "Press Sign up at the top, fill in your details and send the message on WhatsApp.";
-  return "I can help with price, purity, ordering and sign up. For delivery, returns or custom designs, please message the shop on WhatsApp."}
+const bubble=(text,me,acts)=>{const p=document.createElement("p");if(me)p.className="me";p.textContent=text;$("log").append(p);
+  if(acts&&acts.length){const d=document.createElement("div");d.className="acts";for(const[t,f]of acts){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;d.append(b)}$("log").append(d)}
+  $("log").scrollTop=1e6;return p};
+// ---------- Shop assistant: understands pieces, metals, weights, budgets and today's rates ----------
+const ask=t=>reply(t);
+const waBtn=t=>["Ask on WhatsApp",()=>window.open(wa(t),"_blank","noopener")];
+const view=(p,m)=>["View in 3D",()=>{state.piece=p;if(m&&METALS[m])state.metal=m;ui();scrollTo({top:0,behavior:"smooth"})}];
+const tray=(p,m)=>["Add to tray",()=>add((METALS[m]?m:"gold")+"-"+p)];
+const DESC={haram:"a long temple necklace with mango (paisley) motifs, rubies, emeralds and a pearl-fringed centre pendant",
+ mangalsutra:"a double strand of black beads with gold beads and two gold vati cups",kada:"a broad, solid bangle set all around with rubies and emeralds",
+ nath:"a nose ring with a pearl arc, a ruby flower and a pearl chain",chain:"a light link chain with a heart pendant, good for daily wear",
+ ring:"a solitaire ring with a six-prong setting and small side stones",jhumka:"bell-shaped earrings with a hanging bead fringe",
+ bangle:"a beaded bangle with small stones all around",pendant:"a heart-shaped drop pendant on a fine chain",necklace:"a necklace with alternating ruby and emerald drops",
+ bracelet:"a stone bracelet with sparkling set stones",hoops:"classic hoop earrings with a row of small stones",tikka:"a forehead ornament (maang tikka) with a ruby centre",
+ choker:"a bridal choker with two bead rows, rubies, emeralds and drops",kasu:"a two-row coin necklace (kasula peru) with a large centre coin",vaddanam:"a waist belt (oddiyanam) with stone motifs and a large ruby centre"};
+const PW={haram:"haram|haaram|temple|lakshmi haram|long necklace",mangalsutra:"mangalsutra|mangal sutra|thali|tali|mangalyam|pustelu|nallapusalu|black beads?",
+ kada:"kada|kadiyam|kadas",nath:"nath|nose ?rings?|mukku ?pudaka|mukkupudaka",chain:"chains?|golusu|link chain",ring:"rings?|ungaram|solitaire",
+ jhumka:"jhumkas?|jhumkis?|jumkas?|buttalu",bangle:"bangles?|gajulu|gaajulu",pendant:"pendants?|lockets?|dollar",necklace:"necklaces?|nekles",
+ bracelet:"bracelets?",hoops:"hoops?|bali",tikka:"tikka|maang|papidi ?billa",choker:"chokers?|kante|guttapusalu",
+ kasu:"kasu|kasula|coin necklace|coins?",vaddanam:"vaddanam|oddiyanam|waist ?belt|kamarbandh?|belt"};
+const MW=[["gold24","24 ?k|24 ?kt|24 ?carat|999|pure gold"],["gold18","18 ?k|18 ?kt|18 ?carat|750"],["rose","rose"],["gold","22 ?k|22 ?kt|22 ?carat|916"],
+ ["silver","silver|vendi|chandi|925"],["platinum","platinum|950"],["gold","gold|bangaram|sona|swarna|bangaru"]];
+const rx=w=>new RegExp("(^|[^a-z0-9])("+w+")(?=$|[^a-z0-9])");
+const findPieces=q=>Object.keys(PW).filter(p=>rx(PW[p]).test(q)).filter((p,_,a)=>!(p==="necklace"&&a.length>1)&&!(p==="chain"&&a.includes("mangalsutra")));
+const findMetal=q=>{for(const[m,w]of MW)if(rx(w).test(q))return m};
+const metalName=m=>m==="gold24"?"24K gold":METALS[m].name;
+const rateFor=m=>m==="gold24"?R.gold24:rateOf(m);
+function qty(q){let m;
+  if(m=q.match(/(\d+(?:\.\d+)?)\s*(?:tolas?|tula)/))return[+m[1]*11.664,m[1]+" tola"];
+  if(m=q.match(/(\d+(?:\.\d+)?)\s*(?:sovereigns?|pavan|pavun|savaran|savarans?)/))return[+m[1]*8,m[1]+" sovereign"];
+  if(m=q.match(/(\d+(?:\.\d+)?)\s*(?:kg|kilo)/))return[+m[1]*1000,m[1]+" kg"];
+  if(m=q.match(/(\d+(?:\.\d+)?)\s*(?:g|gm|gms|grams?|grm)\b/))return[+m[1],m[1]+" g"];}
+function budget(q){const m=q.match(/(?:under|below|within|budget|less than|upto|up to|around|max|maximum)\s*(?:of\s*)?(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d+)?)\s*(k|thousand|lakhs?|lacs?|l)?\b/)||q.match(/(?:rs\.?|₹|inr)\s*([\d,]+(?:\.\d+)?)\s*(k|thousand|lakhs?|lacs?|l)?\b/);
+  if(!m)return;let v=parseFloat(m[1].replace(/,/g,""));const u=m[2]||"";if(/^k|thousand/.test(u))v*=1e3;if(/^l/.test(u))v*=1e5;return v>=1000?v:undefined}
+const ctx={piece:null,metal:null};
+const priceLine=(p,m)=>{const g=grams(m,p),r=rateFor(m);if(!r)return metalName(m)+" "+PIECES[p].name.toLowerCase()+": about "+g+" g.";
+  const v=g*r;return metalName(m)+" "+PIECES[p].name.toLowerCase()+" ("+g+" g): metal value "+inr(v)+", with 3% GST "+inr(v*1.03)};
+const MAKING="Making charges depend on the design and are added by the shop, so the final bill is higher than the metal value.";
+const rateText=()=>R.gold22?"Today's rates ("+(R.date||"today")+"), per gram:\n• 24K gold "+inr(R.gold24)+"\n• 22K gold "+inr(R.gold22)+"\n• 18K / rose gold "+inr(R.gold18)+"\n• Silver "+inr(R.silver)+" ("+inr(R.silver*1000)+" per kg)\n• Platinum "+inr(R.platinum)+(R.updated?"\nUpdated automatically at "+R.updated.slice(11)+".":""):"Today's rate is not loaded yet. Please ask the shop on WhatsApp.";
+const chips=[["Today's gold rate",()=>ask("today's gold rate")],["Bridal sets",()=>ask("show bridal jewellery")],["Under ₹1 lakh",()=>ask("what can I buy under 1 lakh")],["22K vs 18K",()=>ask("difference between 22k and 18k")]];
+
+function think(raw){const q=" "+raw.toLowerCase().replace(/[’']/g,"").replace(/\s+/g," ")+" ";
+  const pcs=findPieces(q),metal=findMetal(q),qn=qty(q),bud=budget(q);
+  if(pcs.length)ctx.piece=pcs[0];if(metal)ctx.metal=metal;
+  const has=w=>rx(w).test(q);
+  if(/[\u0C00-\u0C7F]/.test(raw)&&!pcs.length&&!metal)return["నమస్కారం! I can read a few Telugu words, but I reply in English. Ask about any ornament, today's rate or your budget, or message the shop on WhatsApp in Telugu.",[waBtn("Namaskaram, I have a question.")].concat(chips.slice(0,2))];
+  if(has("hi|hello|hey|namaste|namaskaram|namaskar|vanakkam|good (morning|afternoon|evening)")&&q.trim().split(" ").length<=4)
+    return["Namaskaram! Welcome to "+SHOP.name+". I can tell you today's gold rate, the price of any piece, what fits your budget, or how purity marks work. What are you looking for?",chips];
+  if(has("thanks?|thank you|thx|dhanyavad|dhanyavadalu|ok thanks"))return["You're welcome! If you'd like to order, add pieces to your tray and send them to us on WhatsApp.",[waBtn("Hello, I have a question about your jewellery.")]];
+  if(has("who are you|are you (a )?(bot|human|real)|your name"))return["I'm the "+SHOP.name+" website assistant. I answer from the shop's catalogue and today's metal rates. For anything I can't confirm, I'll connect you with the shop on WhatsApp.",chips];
+  // things only the shop can confirm
+  const unknown=[["address|location|where (is|are)|shop (address|location)|branch|directions|map","The shop's address"],["timings?|open|close|hours|holiday|sunday","Shop timings"],
+   ["delivery|deliver|shipping|ship|courier|send to","Delivery"],["returns?|refund|cancel","Returns and refunds"],["exchange|old gold|buy ?back|resale","Old gold exchange"],
+   ["emi|instal+ments?|loan|card|upi|payment|pay","Payment options"],["offers?|discount|sale|coupon|deal","Current offers"],["custom|customi[sz]e|my own design|make to order|personali[sz]e|engrav","Custom designs"],
+   ["stock|available|availability|in stock|ready","Availability"],["call|phone number|contact|talk to|speak to|human|person|owner","Talking to the shop"]];
+  for(const[w,topic]of unknown)if(has(w)){const msg="Hello, I'd like to know about: "+raw;
+    return[topic+": I don't want to guess this one. The shop will answer you directly on WhatsApp (+"+SHOP_WHATSAPP+"). I've written your question into the message for you.",[waBtn(msg)]]}
+  if(has("making|wastage|va|value addition|labou?r"))return["Making charges (also called wastage or VA) depend on the design: plain chains cost less to make than detailed temple or bridal work. "+SHOP.name+" quotes them per piece. Send your tray on WhatsApp and the shop will tell you the exact making charge.",[waBtn("Hello, what are your making charges for "+(ctx.piece?PIECES[ctx.piece].name:"your designs")+"?")]];
+  if(has("gst|tax"))return["Jewellery in India has 3% GST. On this site, prices shown \"with 3% GST\" add 3% to the metal value. GST on making charges is added by the shop on the final bill.",[]];
+  if(has("huid|bis|hallmark|hallmarking|stamp|certified|genuine|fake|real gold|purity"))return["Every gold piece should carry a BIS hallmark with three marks: the BIS logo, the purity (22K916 or 18K750) and a 6-character HUID code. You can check the HUID in the government's BIS Care app before you pay. Silver is stamped 925 and platinum 950.",[["22K vs 18K",()=>ask("difference between 22k and 18k")]]];
+  if(has("difference|compare|vs|versus|better|which (is|one|should)")&&(metal||has("22|18|24|karat|carat|kt")))
+    return["• 24K (999) is pure gold. It's too soft for most jewellery, so it is used for coins and bars.\n• 22K (916) is 91.6% gold. Rich yellow colour, the traditional choice for temple, bridal and daily gold.\n• 18K (750) is 75% gold. Harder, so it holds small stones well and suits modern designs and rose gold.\nToday: 22K "+inr(R.gold22||0)+"/g, 18K "+inr(R.gold18||0)+"/g.",[["Show 18K pieces",()=>{state.filter="gold18";filters();grid();toggle(false);location.hash="collection"}]]];
+  if(has("tola|sovereign|pavan|savaran")&&has("how many|grams? in|what is|=|equal"))return["1 tola = 11.664 g and 1 sovereign (pavan) = 8 g. Today 1 sovereign of 22K gold is about "+inr(8*(R.gold22||0))+" (metal value, before GST and making).",[]];
+  if(has("clean|care|polish|maintain|store|tarnish|shine|black"))return["Caring for your jewellery:\n• Wipe gold with a soft dry cloth after wearing; wash in lukewarm water with mild soap now and then.\n• Keep perfume, hairspray and chlorine away from it.\n• Store each piece in its own soft pouch so stones don't scratch.\n• Silver darkens with air: keep it in a zip bag and polish with a silver cloth.\nThe shop can also polish pieces for you.",[]];
+  if(has("ring size|finger size|bangle size|size|sizes|fit|resize"))return["Sizing: for rings, measure a ring that fits you, inside diameter in mm (16 mm is about Indian size 11, 17 mm about 14, 18 mm about 17). For bangles, the common Indian sizes are 2.4, 2.6 and 2.8 (inner diameter in inches). Tell the shop your size on WhatsApp and they will confirm whether a piece can be adjusted.",[waBtn("Hello, I need help with sizing.")]];
+  if(bud){const m=metal||"gold",r=rateFor(m);if(!r)return[rateText(),[]];
+    const fit=Object.keys(PIECES).map(p=>[p,grams(m,p)*r*1.03]).filter(x=>x[1]<=bud).sort((a,b)=>b[1]-a[1]);
+    if(!fit.length)return["In "+metalName(m)+", the lightest piece here is above "+inr(bud)+" (metal value with GST). Try 18K gold or silver, or ask the shop for lighter designs.",[["Try 18K",()=>ask("under "+bud+" in 18k")],["Try silver",()=>ask("under "+bud+" in silver")]]];
+    return["Within "+inr(bud)+" in "+metalName(m)+" (metal value with 3% GST, before making charges):\n"+fit.slice(0,6).map(([p,v])=>"• "+PIECES[p].name+" ("+grams(m,p)+" g): about "+inr(v)).join("\n")+"\nMaking charges are extra, so keep some room in your budget.",fit.slice(0,3).map(([p])=>[PIECES[p].name,()=>{state.piece=p;state.metal=m;ui();scrollTo({top:0,behavior:"smooth"})}])]}
+  const priceAsk=has("price|cost|rate|rates|how much|value|worth|today|ధర|dhara|rate enti|entha|kitna");
+  if(qn&&(metal||priceAsk)){const m=metal||"gold",r=rateFor(m);if(!r)return[rateText(),[]];
+    return[(/ g$/.test(qn[1])?qn[1]+" of "+metalName(m):qn[1]+" of "+metalName(m)+" = "+(Math.round(qn[0]*100)/100)+" g")+"\nAt today's rate of "+inr(r)+"/g: "+inr(qn[0]*r)+"\nWith 3% GST: "+inr(qn[0]*r*1.03)+"\n"+MAKING,[]]}
+  const follow=has("it|its|this|that|same|what about|how about|and in|in (22|18|24) ?k|in rose|in silver|in platinum|in gold");
+  const piece=pcs[0]||((priceAsk||metal)&&follow?ctx.piece:null);
+  if(piece&&(priceAsk||metal)){const m=metal&&metal!=="gold24"?metal:(ctx.metal&&ctx.metal!=="gold24"?ctx.metal:"gold");
+    const others=["gold","gold18","silver"].filter(x=>x!==m&&!(m==="rose"&&x==="gold18")).map(x=>priceLine(piece,x));
+    return["Estimate for today ("+(R.date||"")+"):\n"+priceLine(piece,m)+"\n\nIn other metals:\n• "+others.join("\n• ")+"\n\n"+MAKING,[view(piece,m),tray(piece,m),waBtn("Hello, what is today's final price for the "+metalName(m)+" "+PIECES[piece].name+"?")]]}
+  if(pcs.length>1&&!priceAsk)return["We have "+pcs.map(p=>PIECES[p].name).join(" and ")+". Which one would you like to see?",pcs.slice(0,3).map(p=>[PIECES[p].name,()=>ask("tell me about the "+PIECES[p].name)])];
+  if(piece&&!priceAsk){const p=piece;return["The "+PIECES[p].name+" is "+DESC[p]+". It comes in 22K, 18K and rose gold, silver and platinum. In 22K it weighs about "+grams("gold",p)+" g"+(R.gold22?", which is about "+inr(grams("gold",p)*R.gold22*1.03)+" in metal value with GST today":"")+".",[view(p,metal),tray(p,metal),["Price in all metals",()=>ask("price of "+PIECES[p].name)]]]}
+  if(has("earrings?|kammalu|studs?|tops"))return["For earrings we have Jhumka earrings (bell-shaped with a bead fringe) and Hoop earrings (classic hoops with small stones). Which would you like?",[["Jhumka earrings",()=>ask("tell me about jhumka")],["Hoop earrings",()=>ask("tell me about hoops")]]];
+  if(priceAsk||metal)return[(metal&&metal!=="gold"&&R.gold22?metalName(metal)+" today: "+inr(rateFor(metal))+" per gram ("+inr(rateFor(metal)*10)+" for 10 g).\n\n":"")+rateText()+"\nAsk me the price of any piece, e.g. \"price of temple haram in 18K\".",[["Price of a haram",()=>ask("price of temple haram")],["Under ₹50,000",()=>ask("under 50000")]]];
+  if(has("bridal|wedding|marriage|pelli|bride"))return["For a bridal look, these pair well together: Bridal choker, Temple haram, Kasu mala, Vaddanam (waist belt), Maang tikka and Jhumka earrings. Pick one to see it in 3D:",["choker","haram","kasu","vaddanam","tikka","jhumka"].map(p=>[PIECES[p].name,()=>{state.piece=p;ui();scrollTo({top:0,behavior:"smooth"})}])];
+  if(has("daily|office|light ?weight|simple|everyday|casual|gift|gifting|kids?|baby|men|gents"))return["For daily wear or gifting, the lighter pieces work best: Link chain, Solitaire ring, Hoop earrings, Drop pendant, Mangalsutra and Pearl nath.",["chain","ring","hoops","pendant"].map(p=>[PIECES[p].name,()=>{state.piece=p;ui();scrollTo({top:0,behavior:"smooth"})}])];
+  if(has("collection|designs?|catalog(ue)?|show|what (do|all) you have|items|products|jewell?ery|ornaments?|nagalu"))return["We have "+Object.keys(PIECES).length+" designs: "+Object.values(PIECES).map(p=>p.name).join(", ")+". All come in 22K, 18K and rose gold, silver and platinum, and you can turn each one in 3D.",[["Bridal sets",()=>ask("show bridal jewellery")],["Daily wear",()=>ask("daily wear")],["Open collection",()=>{toggle(false);location.hash="collection"}]]];
+  if(has("order|buy|purchase|book|reserve|tray|cart|checkout"))return["To order: 1) press \"Add to tray\" on any piece, 2) open My tray, enter your name and phone number, 3) send the message on WhatsApp. The shop confirms today's final price and availability before you pay.",[["Open my tray",()=>{$("openTray").click()}]]];
+  if(has("sign ?up|register|join|subscribe|new designs|updates"))return["Press Sign up at the top, fill in your name, WhatsApp number and city, and send the message. The shop will send you new designs on WhatsApp.",[["Sign up",()=>$("openSignup").click()]]];
+  return["I'm not sure I understood. I can help with today's gold rate, the price of any ornament (\"price of kada in 18K\"), what fits your budget (\"under 2 lakh\"), purity and hallmark, sizing or care. For anything else, the shop can answer on WhatsApp.",chips.concat([waBtn("Hello, "+raw)])]}
+
 let ai=null,busy=false;
 window.claude?.use?.("sample").then(x=>ai=x).catch(()=>{});
-const rules=()=>"You are the shop assistant on the website of "+SHOP.name+", a jewellery shop. Reply briefly in plain text, in the customer's language. Catalogue (metals: gold 22K 916, 18K gold and rose gold 750, silver 925, platinum 950): "+Object.values(PIECES).map(p=>p.name+" (grams "+Object.entries(p.g).map(([m,g])=>m+" "+g).join(", ")+")").join("; ")+". Weights are samples. You do not know prices, stock, delivery, returns, offers or the shop address: never invent them, ask the customer to message the shop on WhatsApp. To order: add to My tray and send the message on WhatsApp.";
+const rules=()=>"You are the shop assistant on the website of "+SHOP.name+", a jewellery shop in India. Reply briefly in plain text, in the customer's language. Today's rates per gram: "+rateText()+". Catalogue: "+Object.keys(PIECES).map(p=>PIECES[p].name+" ("+DESC[p]+"; 22K about "+grams("gold",p)+" g)").join("; ")+". Price = grams x rate, plus 3% GST, plus making charges set by the shop. You do not know making charges, stock, delivery, returns, offers or the shop address: never invent them, ask the customer to message the shop on WhatsApp +"+SHOP_WHATSAPP+".";
 async function reply(q){
-  busy=true;bubble(q,true);state.chat.push({role:"user",content:q});
-  const p=bubble("Typing");let a;
-  if(ai){try{
-      const h=state.chat.slice(-9);if(h[0].role!=="user")h.shift();
-      h[0]={role:"user",content:rules()+"\n\nCustomer: "+h[0].content};
-      a=(await ai(h,{cache:false,onText:({text})=>p.textContent=text})).text
-    }catch(e){if(e.code==="not_granted")ai=null}}
-  a=a||basic(q);p.textContent=a;state.chat.push({role:"assistant",content:a});$("log").scrollTop=1e6;busy=false}
-bubble("Hello! Ask me about our ornaments, purity or how to order.");
+  if(busy)return;busy=true;bubble(q,true);state.chat.push({role:"user",content:q});
+  const p=bubble("");p.className="typing";p.innerHTML="<i></i><i></i><i></i>";let a,acts=[];
+  const t0=Date.now();
+  if(SHOP.assistantApi){try{const r=await fetch(SHOP.assistantApi,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({system:rules(),messages:state.chat.slice(-10)})});if(r.ok)a=(await r.json()).text}catch{}}
+  if(!a&&ai){try{const h=state.chat.slice(-9);if(h[0].role!=="user")h.shift();h[0]={role:"user",content:rules()+"\n\nCustomer: "+h[0].content};
+      a=(await ai(h,{cache:false})).text}catch(e){if(e.code==="not_granted")ai=null}}
+  if(a)acts=think(q)[1].filter(x=>x[0]!=="Ask on WhatsApp");else[a,acts]=think(q);
+  await new Promise(r=>setTimeout(r,Math.max(0,Math.min(1100,350+a.length*4)-(Date.now()-t0))));
+  p.remove();bubble(a,false,acts);state.chat.push({role:"assistant",content:a});busy=false}
+bubble("Namaskaram! I'm the "+SHOP.name+" assistant. Ask me today's gold rate, the price of any ornament, or what fits your budget.",false,chips);
 for(const m of state.chat)bubble(m.content,m.role==="user");
 const toggle=o=>{$("chat").hidden=!o;$("chatBtn").setAttribute("aria-expanded",o);if(o)$("q").focus()};
 $("chatBtn").onclick=()=>toggle($("chat").hidden);
 $("chatClose").onclick=()=>toggle(false);
 $("ask").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q||busy)return;$("q").value="";reply(q)};
+window.__think=think;
 }
 </script>
 
