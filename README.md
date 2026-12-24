@@ -27,3 +27,11 @@ Keep the bucket private and serve it through a CloudFront distribution with Orig
 - 3D viewer, collection, tray, WhatsApp order and sign up.
 - The assistant gives ready-made answers. Live AI answers need your own small backend that keeps the API key secret. Never put a key in `index.html` or `config.js`.
 - Sign-up details go to WhatsApp. Nothing is stored on a server.
+
+## Daily metal rates
+`rates.json` is refreshed at 09:00 and 15:00 IST by `.github/workflows/update-rates.yml`
+(world spot price converted to INR, with Indian duty and GST). Adjust `PREMIUM` in
+`scripts/update_rates.py` if your local rate differs. The numbers in `config.js` are only a backup.
+
+## Credits
+Studio lighting: `assets/studio.hdr` is "Studio Small 08" from Poly Haven (CC0).
