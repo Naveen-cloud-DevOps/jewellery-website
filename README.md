@@ -1,4 +1,4 @@
-# Jewellery 3D website
+# Swarna Nagalu jewellery website
 
 Static site: no build step and no server code. It loads three.js (jsDelivr) and fonts (Google Fonts), so visitors need internet.
 
@@ -24,7 +24,7 @@ Keep the bucket private and serve it through a CloudFront distribution with Orig
     docker run -p 8080:80 jewellery-site
 
 ## What works on your own hosting
-- 3D viewer, collection, tray, WhatsApp order and sign up.
+- Cinematic photo hero, model lookbook, collection, tray, WhatsApp order and sign up.
 - The assistant gives ready-made answers. Live AI answers need your own small backend that keeps the API key secret. Never put a key in `index.html` or `config.js`.
 - Sign-up details go to WhatsApp. Nothing is stored on a server.
 
@@ -34,4 +34,5 @@ Keep the bucket private and serve it through a CloudFront distribution with Orig
 `scripts/update_rates.py` if your local rate differs. The numbers in `config.js` are only a backup.
 
 ## Credits
-Studio lighting: `assets/studio.hdr` is "Studio Small 08" from Poly Haven (CC0).
+Model photos in `images/models/` are original AI-generated images made with Canva for this site (no real people).
+To use your own shop photos, replace those files or edit `models` in `config.js`.

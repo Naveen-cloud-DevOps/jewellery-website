@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Swarna Nagalu: fine 22K, 18K and rose gold jewellery. Temple harams, bridal chokers, kasu malas, vaddanams and mangalsutras you can turn in 3D, priced at today's live gold rate. Order on WhatsApp.">
+<meta name="description" content="Swarna Nagalu: fine 22K, 18K and rose gold jewellery. Temple harams, bridal chokers, kasu malas and mangalsutras in BIS hallmarked gold, priced at today's live gold rate. Order on WhatsApp.">
 <meta name="theme-color" content="#2a0710">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232a0710%27/><path d=%27M16 5l5 6-5 6-5-6z%27 fill=%27%23d9b25f%27/><circle cx=%2716%27 cy=%2721%27 r=%276%27 fill=%27none%27 stroke=%27%23d9b25f%27 stroke-width=%272.5%27/></svg>">
-<title>Swarna Nagalu 3D Jewellery Showroom</title>
-<meta name="claude:search" content="A 3D jewellery showroom website for gold, silver and platinum, under a sample brand name. Visitors rotate rings, necklaces, bracelets and earrings in 3D, switch metals, collect pieces into a tray, sign up, ask an assistant and order on WhatsApp.">
+<title>Swarna Nagalu Jewellery</title>
+<meta name="claude:search" content="A jewellery shop website for traditional South Indian gold jewellery, under a sample brand name. Campaign photos of models wearing the jewellery, live gold rates, a collection with weights and prices, a tray, an assistant and WhatsApp ordering.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
 <style>
@@ -74,7 +74,7 @@ header a.nav:hover{color:#9a6f1c}
 .cats button{border:0;border-radius:0;padding:13px 16px;font:600 12px Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;border-bottom:2px solid transparent}
 .cats button:hover{color:#7a1426;border-bottom-color:var(--gold)}
 @media(max-width:960px){.navl,.util .l,.util .r{display:none}header .wrap{grid-template-columns:auto 1fr;height:70px}.brand{align-items:flex-start;text-align:left}.brand svg{display:none}.logo{font-size:21px;letter-spacing:.1em}.cats .wrap{justify-content:flex-start}}
-@media(max-width:480px){.logo{font-size:17px;letter-spacing:.06em}.brand small{letter-spacing:.25em;font-size:9px}#openSignup{display:none}#rateBar{font-size:11.5px}}
+@media(max-width:480px){.logo{font-size:17px;letter-spacing:.06em}.brand small{letter-spacing:.25em;font-size:9px}#openSignup,.navr .findStore{display:none}#openTray{white-space:nowrap}#rateBar{font-size:11.5px}.herox .eyebrow{letter-spacing:.18em}}
 </style>
 <div class="intro" aria-hidden="true"><b>SWARNA NAGALU</b><i></i><small>FINE GOLD JEWELLERY</small></div>
 <div class="util"><div class="wrap">
@@ -88,7 +88,7 @@ header a.nav:hover{color:#9a6f1c}
   <div class="navr"><a class="nav findStore" href="#store">Find a store</a><button class="solid" id="openSignup">Sign up</button><button id="openTray">Tray (<span id="count">0</span>)</button></div>
 </div></header>
 <nav class="cats" aria-label="Categories"><div class="wrap" id="catNav">
-  <button data-p="haram">Harams</button><button data-p="choker">Chokers</button><button data-p="necklace">Necklaces</button><button data-p="jhumka">Earrings</button><button data-p="kada">Bangles &amp; Kadas</button><button data-p="mangalsutra">Mangalsutra</button><button data-p="ring">Rings</button><button data-p="vaddanam">Vaddanam</button><button data-m="silver">Silver</button><button data-m="platinum">Platinum</button>
+  <button data-p="haram">Harams</button><button data-p="choker">Chokers</button><button data-p="necklace">Necklaces</button><button data-p="jhumka">Earrings</button><button data-p="kada">Bangles &amp; Kadas</button><button data-p="ring">Rings</button><button data-p="chain">Daily Wear</button><button data-go="rates">Gold Rate</button><button data-go="store">Find a Store</button>
 </div></nav>
 
 <style>
@@ -113,26 +113,37 @@ header a.nav:hover{color:#9a6f1c}
 .hero .pick button[aria-pressed=true]{background:var(--gg);border-color:#d9b25f;color:#2a1610;font-weight:600}
 .hero .lbl{font:600 11.5px Cinzel,serif;letter-spacing:.24em;color:var(--gold2);opacity:.85;margin-bottom:8px;display:block}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.stage{position:relative;height:clamp(460px,calc(100vh - 230px),720px);background:var(--velvet);box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 80px rgba(0,0,0,.5);border-radius:999px 999px 18px 18px;border:2px solid #d9b25f;outline:1px solid rgba(217,178,95,.6);outline-offset:9px}
-.stage::after{content:"";position:absolute;inset:-20px;border-radius:999px 999px 26px 26px;border:1px solid rgba(217,178,95,.22);pointer-events:none}
-.stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;border-radius:inherit}
-.hint{position:absolute;bottom:16px;width:100%;text-align:center;color:var(--gold2);font:600 11.5px Cinzel,serif;letter-spacing:.3em;pointer-events:none}
+
+.herox{min-height:clamp(540px,calc(100vh - 150px),860px);display:flex;align-items:center;background:#0d0204}
+.herox::before{display:none}
+.hbg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.hbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;filter:saturate(1.05) contrast(1.06);transform-origin:68% 40%;opacity:0;animation:heroIn 3.4s cubic-bezier(.2,.65,.2,1) 1.7s forwards,drift 26s ease-in-out 5.1s infinite alternate}
+@keyframes heroIn{from{opacity:0;transform:scale(1.22);filter:blur(10px) brightness(.25)}60%{opacity:1}to{opacity:1;transform:scale(1.04);filter:blur(0) brightness(1) saturate(1.05) contrast(1.06)}}
+@keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.2%,-1%)}}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,2,4,.94) 0%,rgba(13,2,4,.72) 34%,rgba(13,2,4,.1) 62%,transparent),linear-gradient(0deg,rgba(13,2,4,.6),transparent 30%)}
+.hbg i{position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,228,170,.16),transparent);transform:skewX(-18deg);animation:beam 3.2s ease-in-out 3.2s both}
+@keyframes beam{to{left:120%}}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:13vh;background:#000;z-index:4;animation:bars 1.6s cubic-bezier(.7,0,.2,1) 3.4s forwards}
+.bars::before{top:0}.bars::after{bottom:0}
+@keyframes bars{to{height:0}}
+@media (prefers-reduced-motion:reduce){.hbg img{opacity:1!important;transform:scale(1.04)!important}.bars{display:none}.scue{opacity:.75!important}}
+.hero{display:block;width:100%}.hero>div{max-width:580px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .cta .btn{color:#f6ead2;border-color:rgba(233,199,123,.55)}.hero .cta .btn:hover{background:rgba(233,199,123,.12)}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:24px;gap:26px}.stage{height:56vh;min-height:360px;order:-1}}
+.scue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font:600 10.5px Cinzel,serif;letter-spacing:.35em;color:var(--gold2);opacity:.75;text-decoration:none}
+.scue::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold2),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+@media(max-width:760px){.herox{align-items:flex-end;min-height:88vh}.hbg img{object-position:76% 20%}.hbg::after{background:linear-gradient(0deg,rgba(13,2,4,.96) 8%,rgba(13,2,4,.7) 42%,transparent 70%)}.hero{padding-bottom:70px}.hero p{font-size:16px}}
 </style>
 <main id="top">
-<section class="herox"><canvas id="dust" aria-hidden="true"></canvas><div class="wrap hero">
+<section class="herox"><div class="hbg" aria-hidden="true"><img src="images/models/hero.jpg" alt="" fetchpriority="high"><i></i></div><canvas id="dust" aria-hidden="true"></canvas><div class="bars" aria-hidden="true"></div><div class="wrap hero">
   <div>
-    <span class="eyebrow up" style="animation-delay:2.2s">Heritage gold &middot; Crafted in 3D</span>
-    <h1 class="up" style="animation-delay:2.35s">Jewellery made for <em>every celebration</em> of your life</h1>
-    <p class="up" style="animation-delay:2.5s">Temple harams, bridal chokers, kasu malas and vaddanams in hallmarked 22K, 18K and rose gold. Turn every piece in your hand, see today's price, and order on WhatsApp.</p>
-    <div class="up" style="animation-delay:2.65s"><span class="lbl">Metal</span><div class="pick" id="metals" role="group" aria-label="Metal"></div>
-    <span class="lbl">Ornament</span><div class="pick" id="pieces" role="group" aria-label="Piece"></div>
-    <div class="cta"><button class="solid" id="addHero">Add to tray</button><a class="btn" href="#collection">Explore collection</a></div></div>
+    <span class="eyebrow up" style="animation-delay:3.6s">Heritage gold &middot; BIS hallmarked 916</span>
+    <h1 class="up" style="animation-delay:3.8s">Jewellery made for <em>every celebration</em> of your life</h1>
+    <p class="up" style="animation-delay:4s">Temple harams, bridal chokers, jhumkas and kadas in hallmarked 22K gold, priced at today's gold rate. Visit our showroom, or see any piece live on a WhatsApp video call.</p>
+    <div class="cta up" style="animation-delay:4.2s"><a class="btn solid" href="#collection">Explore collection</a><a class="btn" href="#store">Find a store</a></div>
   </div>
-  <div class="stage up" style="animation-delay:2.1s"><canvas id="view" aria-label="3D view of the selected jewellery piece. Use arrow keys to rotate." tabindex="0"></canvas><div class="hint" id="hint">DRAG TO ROTATE</div></div>
-</div></section>
+</div><a class="scue up" style="animation-delay:4.6s" href="#categories">SCROLL</a></section>
 
 <style>
 .promise{background:var(--panel);border-bottom:1px solid var(--line)}
@@ -144,13 +155,13 @@ header a.nav:hover{color:#9a6f1c}
 @media(max-width:900px){.promise .wrap{grid-template-columns:1fr 1fr}.promise div:nth-child(2){border-right:0}}
 @media(max-width:520px){.promise .wrap{grid-template-columns:1fr}.promise div{border-right:0;border-bottom:1px solid var(--line)}}
 section.blk{padding-top:96px}
-.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .cat{border:0;padding:0;text-align:center;background:none;border-radius:0}
-.cat .ph{display:block;aspect-ratio:1;background:var(--velvet);position:relative;overflow:hidden;border:1px solid rgba(201,164,92,.55);box-shadow:0 12px 30px rgba(42,7,16,.16)}
+.cat .ph{display:block;aspect-ratio:4/5;background:var(--velvet);position:relative;overflow:hidden;border:1px solid rgba(201,164,92,.55);box-shadow:0 12px 30px rgba(42,7,16,.16)}
 .cat .ph::after{content:"";position:absolute;inset:10px;border:1px solid rgba(217,178,95,.45);pointer-events:none;transition:inset .35s}
-.cat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.cat img,.item img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--o,50% 50%);transform-origin:var(--o,50% 50%);transform:scale(var(--z,1));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .cat img:not([src]){visibility:hidden}
-.cat:hover img{transform:scale(1.07)}.cat:hover .ph::after{inset:16px}
+.cat:hover img,.item:hover img{transform:scale(calc(var(--z,1)*1.07))}.cat:hover .ph::after{inset:16px}
 .cat b{display:block;font:600 14px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;margin-top:16px}
 .cat small{display:block;color:var(--muted);font-size:14px}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr 1fr;gap:16px}}
@@ -158,7 +169,7 @@ section.blk{padding-top:96px}
 .mgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:280px;gap:18px}
 .mgrid figure{position:relative;overflow:hidden;border:1px solid rgba(201,164,92,.6);margin:0}
 .mgrid figure:first-child{grid-row:span 2}
-.mgrid img{width:100%;height:100%;object-fit:cover;filter:saturate(1.06) contrast(1.05) sepia(.08);animation:kb 22s ease-in-out infinite alternate}
+.mgrid img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:saturate(1.06) contrast(1.05) sepia(.08);animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1.5%)}}
 .mgrid figure::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(20,3,8,.55))}
 .mgrid figure::after{z-index:2}
@@ -193,7 +204,7 @@ section.blk{padding-top:96px}
 .item{background:var(--panel);border:1px solid var(--line);padding:12px 12px 20px;transition:transform .35s,box-shadow .35s,border-color .35s;text-align:center}
 .item:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(42,7,16,.14);border-color:rgba(201,164,92,.8)}
 .item .pic{width:100%;aspect-ratio:1;border:0;border-radius:0;padding:0;overflow:hidden;background:var(--velvet);display:block}
-.item img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .6s}.item:hover img{transform:scale(1.05)}
+
 .item h3{font-size:19px;margin:16px 6px 4px}
 .item small{display:block;color:var(--muted);font-size:14.5px;margin-bottom:6px}
 .item .add{margin-top:8px;font:600 12px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;border-color:rgba(201,164,92,.8)}
@@ -230,17 +241,8 @@ footer p{opacity:.8;max-width:34ch;margin-top:14px}
 </div></section>
 
 <section class="wrap blk" id="categories">
-  <div class="head rv"><span class="eyebrow">Shop by category</span><h2>Crafted for <span class="gold-text">her every look</span></h2><div class="orn"><i></i></div><p>From temple heirlooms to everyday chains. Tap any category to see it in 3D.</p></div>
-  <div class="cgrid">
-    <button class="cat rv" data-p="haram"><span class="ph sweep"><img data-thumb="gold-haram" alt="Temple haram"></span><b>Harams</b><small>Temple long necklaces</small></button>
-    <button class="cat rv" data-p="choker"><span class="ph sweep"><img data-thumb="gold-choker" alt="Bridal choker"></span><b>Chokers</b><small>Bridal neckwear</small></button>
-    <button class="cat rv" data-p="jhumka"><span class="ph sweep"><img data-thumb="gold-jhumka" alt="Jhumka earrings"></span><b>Earrings</b><small>Jhumkas and hoops</small></button>
-    <button class="cat rv" data-p="kada"><span class="ph sweep"><img data-thumb="gold-kada" alt="Ruby kada"></span><b>Bangles &amp; Kadas</b><small>Stone-set and beaded</small></button>
-    <button class="cat rv" data-p="mangalsutra"><span class="ph sweep"><img data-thumb="gold-mangalsutra" alt="Mangalsutra"></span><b>Mangalsutra</b><small>Black bead classics</small></button>
-    <button class="cat rv" data-p="kasu"><span class="ph sweep"><img data-thumb="gold-kasu" alt="Kasu mala"></span><b>Kasu Mala</b><small>Coin necklaces</small></button>
-    <button class="cat rv" data-p="vaddanam"><span class="ph sweep"><img data-thumb="gold-vaddanam" alt="Vaddanam"></span><b>Vaddanam</b><small>Bridal waist belts</small></button>
-    <button class="cat rv" data-p="ring"><span class="ph sweep"><img data-thumb="gold-ring" alt="Solitaire ring"></span><b>Rings</b><small>Solitaires and bands</small></button>
-  </div>
+  <div class="head rv"><span class="eyebrow">Shop by category</span><h2>Crafted for <span class="gold-text">her every look</span></h2><div class="orn"><i></i></div><p>From temple heirlooms to everyday chains. Tap a category to see the designs.</p></div>
+  <div class="cgrid" id="cgrid"></div>
 </section>
 
 <section class="wrap blk" id="models" hidden>
@@ -265,8 +267,8 @@ footer p{opacity:.8;max-width:34ch;margin-top:14px}
 <section class="wrap blk" id="real" hidden><div class="head"><span class="eyebrow">Lookbook</span><h2>From our counter</h2><div class="orn"><i></i></div></div><div class="grid" id="photos"></div></section>
 
 <section class="wrap blk" id="collection">
-  <div class="head rv"><span class="eyebrow">The collection</span><h2>Explore our <span class="gold-text">jewellery</span></h2><div class="orn"><i></i></div><p>Every piece shows its weight and today's metal value. The final price is confirmed on WhatsApp.</p></div>
-  <div class="filters"><div class="pick" id="filter" role="group" aria-label="Filter by metal"></div><div class="pick" id="kind" role="group" aria-label="Filter by ornament" style="justify-content:center"></div></div>
+  <div class="head rv"><span class="eyebrow">The collection</span><h2>Explore our <span class="gold-text">jewellery</span></h2><div class="orn"><i></i></div><p>Every piece shows its weight in 22K gold and today's metal value. Also made to order in 18K, silver and platinum. The final price is confirmed on WhatsApp.</p></div>
+  <div class="filters"><div class="pick" id="kind" role="group" aria-label="Filter by ornament" style="justify-content:center"></div></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -311,7 +313,7 @@ footer p{opacity:.8;max-width:34ch;margin-top:14px}
     <div><h4>Help</h4><a href="#rates">Today's gold rate</a><a href="#purity">Purity guide</a><a href="#collection">How to order</a><a href="#" id="footSignup">Sign up for new designs</a></div>
     <div><h4>Contact</h4><a id="footWa" target="_blank" rel="noopener" href="#">WhatsApp: +91 93171 42434</a><a href="tel:+919317142434">Call: +91 93171 42434</a><a id="footVc" target="_blank" rel="noopener" href="#">Book a video call</a><a href="#store" class="findStore">Find a store</a></div>
   </div>
-  <div class="fbot"><span>&copy; <span id="yr"></span> Swarna Nagalu. All rights reserved.</span><span id="foot">3D pictures are illustrations. Confirm design, weight and price before you buy.</span></div>
+  <div class="fbot"><span>&copy; <span id="yr"></span> Swarna Nagalu. All rights reserved.</span><span id="foot">Photos are illustrations. Confirm design, weight and price before you buy.</span></div>
 </div></footer>
 
 <style>
@@ -374,7 +376,6 @@ dialog#signup{margin:auto;height:fit-content;border-radius:18px;border:1px solid
   <form id="ask"><input id="q" placeholder="e.g. price of haram in 18K, under 1 lakh" aria-label="Your question" autocomplete="off"><button class="solid">Send</button></form>
 </div>
 <div id="toast" aria-live="polite"></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="config.js"></script>
 <script>
 const SHOP=window.SHOP||{name:"Swarna Nagalu",whatsapp:"919317142434",sample:true,photos:[]};
@@ -407,7 +408,7 @@ const est=k=>{const[m,p]=k.split("-"),r=rateOf(m);return r?"Metal value about "+
 const saved=window.claude?.hot?.data||{};
 const state={metal:saved.metal||"gold",piece:saved.piece||"haram",filter:saved.filter||"gold",kind:saved.kind||"all",su:saved.su||{},chat:saved.chat||[],tray:saved.tray||[],name:saved.name||"",phone:saved.phone||""};
 window.claude?.hot?.snapshot?.(()=>state);
-if(SHOP.sample)document.getElementById("foot").textContent="Sample shop: the name, weights and 3D pictures are illustrations, not real stock.";
+if(SHOP.sample)document.getElementById("foot").textContent="Sample shop: the name, weights and model photos are illustrations, not real stock.";
 const $=id=>document.getElementById(id);
 const label=k=>{const[m,p]=k.split("-");return METALS[m].name+" "+PIECES[p].name.toLowerCase()};
 const grams=(m,p)=>PIECES[p].g[m]??Math.round(PIECES[p].g.gold*(METALS[m].w||1)*10)/10;
@@ -429,25 +430,23 @@ function tray(){
     r.lastChild.onclick=()=>{state.tray=state.tray.filter(x=>x!==k);tray()};$("list").append(r)}
   $("msg").textContent="";$("wa").hidden=true;
 }
-const thumbs={};
+const IMG="images/models/";
+// photo for each design: file, focus point, zoom
+const PHOTO={haram:["temple.jpg","48% 76%",1.7],choker:["bridal.jpg","46% 45%",1.9],necklace:["hero.jpg","77% 58%",1.5],jhumka:["jhumka.jpg","50% 56%",1.7],
+ tikka:["bridal.jpg","62% 12%",2.3],kada:["bangles.jpg","33% 40%",1.7],ring:["bangles.jpg","80% 70%",2.4],chain:["daily.jpg","55% 58%",1.8]};
+const pic=(p,alt)=>{const[f,o,z]=PHOTO[p];return`<img loading="lazy" alt="${alt}" src="${IMG+f}" style="--o:${o};--z:${z}">`};
+const CATS=[["haram","Harams","Temple long necklaces"],["choker","Chokers","Bridal neckwear"],["jhumka","Earrings","Jhumkas and drops"],["kada","Bangles &amp; Kadas","Stone-set and stacked"],["necklace","Necklaces","Ruby and emerald sets"],["chain","Daily Wear","Light chains and pendants"]];
+$("cgrid").innerHTML=CATS.map(([p,t,s])=>`<button class="cat rv" data-p="${p}"><span class="ph sweep">${pic(p,t)}</span><b>${t}</b><small>${s}</small></button>`).join("");
 function grid(){
   $("grid").innerHTML="";
-  for(const m in METALS){if(state.filter!=="all"&&state.filter!==m)continue;
-    for(const p in PIECES){if(state.kind!=="all"&&state.kind!==p)continue;const k=m+"-"+p,d=document.createElement("article");d.className="item";
-      d.innerHTML=`<button class="pic" data-k="${k}" aria-label="View ${label(k)} in 3D">${thumbs[k]?`<img alt="${label(k)}" src="${thumbs[k]}">`:""}</button><h3>${label(k)}</h3><small>${detail(k)}</small>${est(k)?`<small class="est">${est(k)}</small>`:""}<button class="add">Add to tray</button>`;
-      d.querySelector(".pic").onclick=()=>{state.metal=m;state.piece=p;ui();scrollTo({top:0})};
-      d.querySelector(".add").onclick=()=>add(k);$("grid").append(d)}}
+  for(const p in PHOTO){if(state.kind!=="all"&&state.kind!==p)continue;const k="gold-"+p,d=document.createElement("article");d.className="item rv in";
+    d.innerHTML=`<div class="pic">${pic(p,PIECES[p].name)}</div><h3>${PIECES[p].name}</h3><small>${detail(k)}</small>${est(k)?`<small class="est">${est(k)}</small>`:""}<button class="add">Add to tray</button>`;
+    d.querySelector(".add").onclick=()=>add(k);$("grid").append(d)}
 }
-function ui(){
-  chips($("metals"),Object.entries(METALS).map(([k,v])=>[k,v.name,v.c]),"metal",ui);
-  chips($("pieces"),Object.entries(PIECES).map(([k,v])=>[k,v.name]),"piece",ui);
-  document.documentElement.style.setProperty("--metal",METALS[state.metal].c);
-  window.show3d?.();
-}
-const filters=()=>chips($("filter"),[["all","All metals"],...Object.entries(METALS).map(([k,v])=>[k,v.name,v.c])],"filter",()=>{filters();grid()});
-const kinds=()=>chips($("kind"),[["all","All ornaments"],...Object.entries(PIECES).map(([k,v])=>[k,v.name])],"kind",()=>{kinds();grid()});
-document.querySelectorAll("#occ button").forEach(b=>b.onclick=()=>{state.piece=b.dataset.p;if(!state.metal.match(/gold|rose/))state.metal="gold";ui();scrollTo({top:0})});
-$("addHero").onclick=()=>add(state.metal+"-"+state.piece);
+function ui(){state.kind=PHOTO[state.piece]?state.piece:"all";kinds();grid()}
+function show(p){state.piece=p;ui();$("collection").scrollIntoView({behavior:"smooth"})}
+const kinds=()=>chips($("kind"),[["all","All designs"],...Object.keys(PHOTO).map(k=>[k,PIECES[k].name])],"kind",()=>{kinds();grid()});
+document.querySelectorAll("#occ button").forEach(b=>b.onclick=()=>show(b.dataset.p));
 $("openTray").onclick=()=>{tray();$("tray").showModal()};
 $("closeTray").onclick=()=>$("tray").close();
 for(const f of["name","phone"]){$(f).value=state[f];$(f).oninput=e=>state[f]=e.target.value}
@@ -460,7 +459,7 @@ $("send").onclick=async()=>{
   if(SHOP_WHATSAPP){$("wa").href="https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(t);$("wa").hidden=false}
 };
 document.querySelector('.logo').textContent=SHOP.name;document.title=SHOP.name+" Jewellery";
-ui();filters();kinds();grid();tray();
+kinds();grid();tray();
 function showRates(){if(!R.gold22)return;$("rateGrid").innerHTML="";const list=[["24K Gold","#f0c75e",R.gold24,"999 purity"],["22K Gold","#e8b85e",R.gold22,"916 hallmark"],["18K Gold","#e2b76a",R.gold18,"750, also rose gold"],["Silver","#d9dde3",R.silver,"per kg "+inr(R.silver*1000)],["Platinum","#b9c6d6",R.platinum,"950 purity"]].filter(x=>x[2]);
   for(const[n,c,v,sub]of list){const d=document.createElement("div");d.className="rate";d.style.setProperty("--c",c);
     d.innerHTML=`<small>${n}</small><b>${inr(v)}<span> /g</span></b><span>10 g: ${inr(v*10)} &middot; ${sub}</span>`;$("rateGrid").append(d)}
@@ -498,7 +497,7 @@ const bubble=(text,me,acts)=>{const p=document.createElement("p");if(me)p.classN
 // ---------- Shop assistant: understands pieces, metals, weights, budgets and today's rates ----------
 const ask=t=>reply(t);
 const waBtn=t=>["Ask on WhatsApp",()=>window.open(wa(t),"_blank","noopener")];
-const view=(p,m)=>["View in 3D",()=>{state.piece=p;if(m&&METALS[m])state.metal=m;ui();scrollTo({top:0,behavior:"smooth"})}];
+const view=(p,m)=>["View design",()=>show(p)];
 const tray=(p,m)=>["Add to tray",()=>add((METALS[m]?m:"gold")+"-"+p)];
 const DESC={haram:"a long temple necklace with mango (paisley) motifs, rubies, emeralds and a pearl-fringed centre pendant",
  mangalsutra:"a double strand of black beads with gold beads and two gold vati cups",kada:"a broad, solid bangle set all around with rubies and emeralds",
@@ -553,7 +552,7 @@ function think(raw){const q=" "+raw.toLowerCase().replace(/[’']/g,"").replace(
   if(has("gst|tax"))return["Jewellery in India has 3% GST. On this site, prices shown \"with 3% GST\" add 3% to the metal value. GST on making charges is added by the shop on the final bill.",[]];
   if(has("huid|bis|hallmark|hallmarking|stamp|certified|genuine|fake|real gold|purity"))return["Every gold piece should carry a BIS hallmark with three marks: the BIS logo, the purity (22K916 or 18K750) and a 6-character HUID code. You can check the HUID in the government's BIS Care app before you pay. Silver is stamped 925 and platinum 950.",[["22K vs 18K",()=>ask("difference between 22k and 18k")]]];
   if(has("difference|compare|vs|versus|better|which (is|one|should)")&&(metal||has("22|18|24|karat|carat|kt")))
-    return["• 24K (999) is pure gold. It's too soft for most jewellery, so it is used for coins and bars.\n• 22K (916) is 91.6% gold. Rich yellow colour, the traditional choice for temple, bridal and daily gold.\n• 18K (750) is 75% gold. Harder, so it holds small stones well and suits modern designs and rose gold.\nToday: 22K "+inr(R.gold22||0)+"/g, 18K "+inr(R.gold18||0)+"/g.",[["Show 18K pieces",()=>{state.filter="gold18";filters();grid();toggle(false);location.hash="collection"}]]];
+    return["• 24K (999) is pure gold. It's too soft for most jewellery, so it is used for coins and bars.\n• 22K (916) is 91.6% gold. Rich yellow colour, the traditional choice for temple, bridal and daily gold.\n• 18K (750) is 75% gold. Harder, so it holds small stones well and suits modern designs and rose gold.\nToday: 22K "+inr(R.gold22||0)+"/g, 18K "+inr(R.gold18||0)+"/g.",[["See the collection",()=>{toggle(false);location.hash="collection"}]]];
   if(has("tola|sovereign|pavan|savaran")&&has("how many|grams? in|what is|=|equal"))return["1 tola = 11.664 g and 1 sovereign (pavan) = 8 g. Today 1 sovereign of 22K gold is about "+inr(8*(R.gold22||0))+" (metal value, before GST and making).",[]];
   if(has("clean|care|polish|maintain|store|tarnish|shine|black"))return["Caring for your jewellery:\n• Wipe gold with a soft dry cloth after wearing; wash in lukewarm water with mild soap now and then.\n• Keep perfume, hairspray and chlorine away from it.\n• Store each piece in its own soft pouch so stones don't scratch.\n• Silver darkens with air: keep it in a zip bag and polish with a silver cloth.\nThe shop can also polish pieces for you.",[]];
   if(has("ring size|finger size|bangle size|size|sizes|fit|resize"))return["Sizing: for rings, measure a ring that fits you, inside diameter in mm (16 mm is about Indian size 11, 17 mm about 14, 18 mm about 17). For bangles, the common Indian sizes are 2.4, 2.6 and 2.8 (inner diameter in inches). Tell the shop your size on WhatsApp and they will confirm whether a piece can be adjusted.",[waBtn("Hello, I need help with sizing.")]];
@@ -573,9 +572,9 @@ function think(raw){const q=" "+raw.toLowerCase().replace(/[’']/g,"").replace(
   if(piece&&!priceAsk){const p=piece;return["The "+PIECES[p].name+" is "+DESC[p]+". It comes in 22K, 18K and rose gold, silver and platinum. In 22K it weighs about "+grams("gold",p)+" g"+(R.gold22?", which is about "+inr(grams("gold",p)*R.gold22*1.03)+" in metal value with GST today":"")+".",[view(p,metal),tray(p,metal),["Price in all metals",()=>ask("price of "+PIECES[p].name)]]]}
   if(has("earrings?|kammalu|studs?|tops"))return["For earrings we have Jhumka earrings (bell-shaped with a bead fringe) and Hoop earrings (classic hoops with small stones). Which would you like?",[["Jhumka earrings",()=>ask("tell me about jhumka")],["Hoop earrings",()=>ask("tell me about hoops")]]];
   if(priceAsk||metal)return[(metal&&metal!=="gold"&&R.gold22?metalName(metal)+" today: "+inr(rateFor(metal))+" per gram ("+inr(rateFor(metal)*10)+" for 10 g).\n\n":"")+rateText()+"\nAsk me the price of any piece, e.g. \"price of temple haram in 18K\".",[["Price of a haram",()=>ask("price of temple haram")],["Under ₹50,000",()=>ask("under 50000")]]];
-  if(has("bridal|wedding|marriage|pelli|bride"))return["For a bridal look, these pair well together: Bridal choker, Temple haram, Kasu mala, Vaddanam (waist belt), Maang tikka and Jhumka earrings. Pick one to see it in 3D:",["choker","haram","kasu","vaddanam","tikka","jhumka"].map(p=>[PIECES[p].name,()=>{state.piece=p;ui();scrollTo({top:0,behavior:"smooth"})}])];
-  if(has("daily|office|light ?weight|simple|everyday|casual|gift|gifting|kids?|baby|men|gents"))return["For daily wear or gifting, the lighter pieces work best: Link chain, Solitaire ring, Hoop earrings, Drop pendant, Mangalsutra and Pearl nath.",["chain","ring","hoops","pendant"].map(p=>[PIECES[p].name,()=>{state.piece=p;ui();scrollTo({top:0,behavior:"smooth"})}])];
-  if(has("collection|designs?|catalog(ue)?|show|what (do|all) you have|items|products|jewell?ery|ornaments?|nagalu"))return["We have "+Object.keys(PIECES).length+" designs: "+Object.values(PIECES).map(p=>p.name).join(", ")+". All come in 22K, 18K and rose gold, silver and platinum, and you can turn each one in 3D.",[["Bridal sets",()=>ask("show bridal jewellery")],["Daily wear",()=>ask("daily wear")],["Open collection",()=>{toggle(false);location.hash="collection"}]]];
+  if(has("bridal|wedding|marriage|pelli|bride"))return["For a bridal look, these pair well together: Bridal choker, Temple haram, Kasu mala, Vaddanam (waist belt), Maang tikka and Jhumka earrings. Pick one to see the design:",["choker","haram","kasu","vaddanam","tikka","jhumka"].map(p=>[PIECES[p].name,()=>show(p)])];
+  if(has("daily|office|light ?weight|simple|everyday|casual|gift|gifting|kids?|baby|men|gents"))return["For daily wear or gifting, the lighter pieces work best: Link chain, Solitaire ring, Hoop earrings, Drop pendant, Mangalsutra and Pearl nath.",["chain","ring","hoops","pendant"].map(p=>[PIECES[p].name,()=>show(p)])];
+  if(has("collection|designs?|catalog(ue)?|show|what (do|all) you have|items|products|jewell?ery|ornaments?|nagalu"))return["We have "+Object.keys(PIECES).length+" designs: "+Object.values(PIECES).map(p=>p.name).join(", ")+". All come in 22K, 18K and rose gold, silver and platinum (made to order in other metals). Photos show them in 22K gold.",[["Bridal sets",()=>ask("show bridal jewellery")],["Daily wear",()=>ask("daily wear")],["Open collection",()=>{toggle(false);location.hash="collection"}]]];
   if(has("order|buy|purchase|book|reserve|tray|cart|checkout"))return["To order: 1) press \"Add to tray\" on any piece, 2) open My tray, enter your name and phone number, 3) send the message on WhatsApp. The shop confirms today's final price and availability before you pay.",[["Open my tray",()=>{$("openTray").click()}]]];
   if(has("sign ?up|register|join|subscribe|new designs|updates"))return["Press Sign up at the top, fill in your name, WhatsApp number and city, and send the message. The shop will send you new designs on WhatsApp.",[["Sign up",()=>$("openSignup").click()]]];
   return["I'm not sure I understood. I can help with today's gold rate, the price of any ornament (\"price of kada in 18K\"), what fits your budget (\"under 2 lakh\"), purity and hallmark, sizing or care. For anything else, the shop can answer on WhatsApp.",chips.concat([waBtn("Hello, "+raw)])]}
@@ -603,249 +602,9 @@ window.__think=think;
 }
 </script>
 
-<script type="module">
-import * as THREE from "three";
-import {RGBELoader} from "three/addons/loaders/RGBELoader.js";
-import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
-import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
-import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
-import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
-// real photo-studio lighting (CC0 HDRI from Poly Haven) so the metal reflects like a product shoot
-const hdr=new Promise(ok=>{new RGBELoader().load("assets/studio.hdr",t=>{t.mapping=THREE.EquirectangularReflectionMapping;ok(t)},undefined,()=>ok(null));setTimeout(()=>ok(null),8000)});
-const mobile=matchMedia("(pointer:coarse)").matches;
-const V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
-// photo-studio lighting: a soft grey room with bright light panels for the metal to reflect
-function studio(bg,n,colors){
- const s=new THREE.Scene();s.background=new THREE.Color(bg);
- for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,a=i*2.4,q=Math.sqrt(1-y*y);
-  const panel=new THREE.Mesh(new THREE.PlaneGeometry(n>12?1.3:3.2,n>12?1.3:2),new THREE.MeshBasicMaterial({color:new THREE.Color(colors[i%colors.length]).multiplyScalar(3),side:THREE.DoubleSide}));
-  panel.position.set(Math.cos(a)*q*6,y*6,Math.sin(a)*q*6);panel.lookAt(0,0,0);s.add(panel)}
- return s;
-}
-const mats={};
-for(const k in METALS)mats[k]=new THREE.MeshPhysicalMaterial({color:METALS[k].hex,metalness:1,roughness:METALS[k].rough,clearcoat:.5,clearcoatRoughness:.05,envMapIntensity:1.52});
-const gemMat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:0,flatShading:true,emissive:0x555c6b});
-const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
-const torus=(R,r,m)=>mesh(new THREE.TorusGeometry(R,r,48,220),m);
-const ballG=new THREE.SphereGeometry(1,40,28);
-const ball=(r,m,x,y,z)=>{const o=mesh(ballG,m,x,y,z);o.scale.setScalar(r);return o};
-const stone=(c,e)=>new THREE.MeshPhysicalMaterial({color:c,emissive:e,emissiveIntensity:.35,metalness:.1,roughness:0,transmission:mobile?0:.3,thickness:.5,ior:1.77,attenuationColor:c,attenuationDistance:.25,clearcoat:1,clearcoatRoughness:0,specularIntensity:1,flatShading:true,envMapIntensity:2});
-const ruby=stone(0xc4002e,0x2a000a),emerald=stone(0x0b8a5a,0x00261a);
-const pearl=new THREE.MeshPhysicalMaterial({color:0xfbf4ea,roughness:.25,metalness:0,clearcoat:1,sheen:1,sheenColor:0xffe6f0});
-const onyx=new THREE.MeshStandardMaterial({color:0x0c0c0e,roughness:.15,metalness:.4});
-const drop=(()=>{const s=new THREE.Shape();s.moveTo(0,.24);s.bezierCurveTo(.05,.1,.17,.02,.17,-.07);s.bezierCurveTo(.17,-.16,.09,-.2,0,-.2);s.bezierCurveTo(-.09,-.2,-.17,-.16,-.17,-.07);s.bezierCurveTo(-.17,.02,-.05,.1,0,.24);const g=new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:true,bevelThickness:.035,bevelSize:.03,bevelSegments:4,curveSegments:20});g.center();return g})();
-const gem=(s,m=gemMat)=>{const pts=[[0,-.75],[1,0],[1,.08],[.62,.4],[0,.4]].map(p=>new THREE.Vector2(p[0]*s,p[1]*s));return mesh(new THREE.LatheGeometry(pts,16),m)};
-
-const build={
- haram(m){const g=new THREE.Group();
-  const c=new THREE.CatmullRomCurve3([V(-1.5,2.4,-.5),V(-1.35,.6,-.1),V(-.9,-1,.15),V(0,-1.45,.25),V(.9,-1,.15),V(1.35,.6,-.1),V(1.5,2.4,-.5)]);
-  g.add(mesh(new THREE.TubeGeometry(c,220,.04,10),m));
-  for(let i=0;i<=80;i++){const p=c.getPointAt(i/80);g.add(ball(.07,m,p.x,p.y,p.z))}
-  for(let i=1;i<=14;i++){const u=.08+i*.0575;if(Math.abs(u-.5)<.06)continue;const p=c.getPointAt(u),d=mesh(drop,m,p.x,p.y-.22,p.z+.06);d.rotation.z=Math.PI;d.scale.setScalar(.9);g.add(d,ball(.05,i%2?ruby:emerald,p.x,p.y-.2,p.z+.12))}
-  const f=new THREE.Group();f.position.set(0,-1.95,.3);
-  const disc=mesh(new THREE.CylinderGeometry(.42,.42,.06,48),m);disc.rotation.x=Math.PI/2;f.add(disc,mesh(new THREE.TorusGeometry(.44,.06,16,64),m));
-  const s=gem(.26,ruby);s.rotation.x=Math.PI/2;s.position.z=.06;f.add(s);
-  for(let j=0;j<18;j++){const b=j*Math.PI/9;f.add(ball(.06,m,Math.cos(b)*.56,Math.sin(b)*.56,0))}
-  for(const x of[-.62,.62]){const e=gem(.12,emerald);e.rotation.x=Math.PI/2;e.position.set(x,.32,.04);f.add(e,mesh(new THREE.TorusGeometry(.13,.035,10,32),m,x,.32,0))}
-  for(let i=-4;i<=4;i++){const a=-Math.PI/2+i*.17;f.add(ball(.075,pearl,Math.cos(a)*.72,Math.sin(a)*.72,0))}
-  g.add(f);return g},
- mangalsutra(m){const g=new THREE.Group();
-  const c=new THREE.CatmullRomCurve3([V(-1.4,2.2,-.4),V(-1.2,.6,-.1),V(-.6,-.55,.1),V(0,-.8,.2),V(.6,-.55,.1),V(1.2,.6,-.1),V(1.4,2.2,-.4)]);
-  for(const k of[1,.94]){for(let i=0;i<=110;i++){const p=c.getPointAt(i/110);const gold=i%11==0;g.add(ball(gold?.065:.045,gold?m:onyx,p.x*k,p.y-(1-k)*1.3,p.z))}}
-  const md=m.clone();md.side=THREE.DoubleSide;
-  for(const x of[-.3,.3]){const v=mesh(new THREE.SphereGeometry(.27,40,20,0,Math.PI*2,0,Math.PI/2),md,x,-1.3,.25);v.rotation.x=Math.PI/2;g.add(v,mesh(new THREE.TorusGeometry(.27,.03,10,48),m,x,-1.3,.25));const s=gem(.07,ruby);s.rotation.x=Math.PI/2;s.position.set(x,-1.3,.55);g.add(s)}
-  g.add(ball(.08,m,0,-.92,.22),mesh(new THREE.TorusGeometry(.12,.035,10,32),m,0,-1.0,.22));
-  return g},
- kada(m){const g=new THREE.Group();
-  const pr=[[1.6,-.42],[1.78,-.42],[1.86,-.3],[1.88,-.15],[1.84,0],[1.88,.15],[1.86,.3],[1.78,.42],[1.6,.42],[1.6,-.42]].map(p=>new THREE.Vector2(...p));
-  const md=m.clone();md.side=THREE.DoubleSide;g.add(mesh(new THREE.LatheGeometry(pr,140),md));
-  for(let i=0;i<24;i++){const a=i*Math.PI/12,u=new THREE.Group();u.rotation.y=a;
-   const s=gem(.11,i%2?emerald:ruby);s.rotation.x=Math.PI/2;s.position.z=1.9;u.add(s,mesh(new THREE.TorusGeometry(.12,.03,10,28),m,0,0,1.88));
-   for(const y of[-.3,.3])u.add(ball(.045,m,0,y,1.87));g.add(u)}
-  g.rotation.x=.55;return g},
- nath(m){const g=new THREE.Group();const R=1.05;
-  g.add(torus(R,.035,m));
-  for(let i=0;i<11;i++){const a=-Math.PI*.85+i*Math.PI*.07;g.add(ball(.075,pearl,Math.cos(a)*R,Math.sin(a)*R,0))}
-  const fl=new THREE.Group();fl.position.set(Math.cos(.5)*R,Math.sin(.5)*R,.05);const s=gem(.16,ruby);s.rotation.x=Math.PI/2;fl.add(s);
-  for(let j=0;j<8;j++){const b=j*Math.PI/4;fl.add(ball(.06,j%2?m:pearl,Math.cos(b)*.24,Math.sin(b)*.24,0))}
-  g.add(fl);
-  const ch=new THREE.CatmullRomCurve3([V(Math.cos(2.2)*R,Math.sin(2.2)*R),V(-1.4,.2,-.2),V(-1.7,1.3,-.3)]);
-  for(let i=0;i<=22;i++){const p=ch.getPointAt(i/22);g.add(ball(i%3?.04:.06,i%3?m:pearl,p.x,p.y,p.z))}
-  for(let i=-2;i<=2;i++)g.add(ball(.05,m,i*.12,-R-.08-Math.abs(i)*-.02,0),ball(.06,ruby,i*.12,-R-.2,0));
-  return g},
- chain(m){const g=new THREE.Group();
-  const c=new THREE.CatmullRomCurve3([V(-1.6,2.3,-.4),V(-1.3,.4,-.1),V(-.7,-.85,.1),V(0,-1.15,.2),V(.7,-.85,.1),V(1.3,.4,-.1),V(1.6,2.3,-.4)]);
-  for(let i=0;i<=96;i++){const u=i/96,l=mesh(new THREE.TorusGeometry(.1,.032,12,32),m);l.scale.set(1.4,1,1);l.position.copy(c.getPointAt(u));
-   l.quaternion.setFromUnitVectors(V(1,0),c.getTangentAt(u));if(i%2)l.rotateX(Math.PI/2);g.add(l)}
-  const h=new THREE.Shape();h.moveTo(0,-.35);h.bezierCurveTo(-.55,0,-.35,.4,0,.18);h.bezierCurveTo(.35,.4,.55,0,0,-.35);
-  const hg=new THREE.ExtrudeGeometry(h,{depth:.06,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:5,curveSegments:24});hg.center();
-  g.add(mesh(hg,m,0,-1.55,.25),mesh(new THREE.TorusGeometry(.1,.03,10,28),m,0,-1.22,.22));
-  const s=gem(.09);s.rotation.x=Math.PI/2;s.position.set(0,-1.52,.36);g.add(s);
-  return g},
- ring(m){const g=new THREE.Group();g.add(torus(1.15,.13,m));
-  const s=gem(.52);s.position.y=1.72;g.add(s);
-  g.add(mesh(new THREE.CylinderGeometry(.3,.14,.3,24),m,0,1.33,0));
-  for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),z=Math.sin(a);
-   const curve=new THREE.CatmullRomCurve3([V(c*.14,1.3,z*.14),V(c*.46,1.58,z*.46),V(c*.5,1.77,z*.5)]);
-   g.add(mesh(new THREE.TubeGeometry(curve,16,.045,10),m),ball(.065,m,c*.5,1.78,z*.5))}
-  for(let i=1;i<=6;i++)for(const d of[-1,1]){const a=Math.PI/2+d*(.24+i*.13),x=Math.cos(a)*1.27,y=Math.sin(a)*1.27;
-   const t=gem(.075);t.position.set(x,y,0);t.rotation.z=a-Math.PI/2;g.add(t)}
-  g.position.y=-.3;return g},
- jhumka(m){const g=new THREE.Group();
-  for(const x of[-1,1]){const e=new THREE.Group();
-   const dome=[[.86,-.62],[.84,-.5],[.72,-.42],[.68,-.1],[.5,.22],[.22,.4],[0,.45]].map(p=>new THREE.Vector2(...p));
-   const md=m.clone();md.side=THREE.DoubleSide;e.add(mesh(new THREE.LatheGeometry(dome,64),md));
-   for(const[r,y]of[[.85,-.58],[.7,-.3],[.55,.14]]){const t=torus(r,.035,m);t.rotation.x=Math.PI/2;t.position.y=y;e.add(t)}
-   for(let i=0;i<20;i++){const a=i*Math.PI/10,c=Math.cos(a)*.85,z=Math.sin(a)*.85;
-    e.add(mesh(new THREE.CylinderGeometry(.012,.012,.18,6),m,c,-.7,z),ball(.075,m,c,-.83,z))}
-   e.add(ball(.14,m,0,.55,0),torus(.14,.035,m));e.children.at(-1).position.y=.75;
-   const top=torus(.34,.07,m);top.position.y=1.24;const s=gem(.24);s.rotation.x=Math.PI/2;s.position.set(0,1.24,.05);e.add(top,s);
-   e.position.x=x*1.08;e.scale.setScalar(.96);g.add(e)}
-  g.position.y=-.2;return g},
- bangle(m){const g=new THREE.Group();g.add(torus(1.7,.1,m));
-  for(const z of[-.24,.24]){const t=torus(1.7,.055,m);t.position.z=z;g.add(t)}
-  for(let i=0;i<64;i++){const a=i*Math.PI/32,c=Math.cos(a),s=Math.sin(a);
-   for(const z of[-.13,.13])g.add(ball(.06,m,c*1.73,s*1.73,z));
-   if(i%4==0){const q=gem(.11);q.position.set(c*1.82,s*1.82,0);q.rotation.z=a-Math.PI/2;g.add(q)}}
-  g.rotation.x=-.35;return g},
- necklace(m){const g=new THREE.Group();
-  const c=new THREE.CatmullRomCurve3([V(-1.7,1.8,-.5),V(-1.45,.2,-.1),V(-.8,-.75,.15),V(0,-1.05,.25),V(.8,-.75,.15),V(1.45,.2,-.1),V(1.7,1.8,-.5)]);
-  g.add(mesh(new THREE.TubeGeometry(c,200,.05,12),m));
-  for(let i=0;i<=60;i++){const p=c.getPointAt(i/60);g.add(ball(.085,m,p.x,p.y,p.z))}
-  for(let i=-5;i<=5;i++){const p=c.getPointAt(.5+i*.055),k=1-Math.abs(i)*.11;
-   const s=gem(.2*k,i%2?emerald:ruby);s.rotation.x=Math.PI/2;s.position.set(p.x,p.y-.33*k,p.z+.05);
-   const r=torus(.22*k,.04,m);r.position.copy(s.position);g.add(s,r,ball(.07*k,m,p.x,p.y-.64*k,p.z+.05))}
-  g.position.y=-.05;return g},
- bracelet(m){const g=new THREE.Group();
-  for(let i=0;i<30;i++){const a=i*Math.PI/15,x=Math.cos(a)*1.65,y=Math.sin(a)*1.65;
-   const s=gem(.14,i%3?gemMat:emerald);s.rotation.x=Math.PI/2;s.position.set(x,y,.06);
-   const r=torus(.155,.04,m);r.position.set(x,y,0);
-   const b=a+Math.PI/30;g.add(s,r,ball(.06,m,Math.cos(b)*1.65,Math.sin(b)*1.65,0))}
-  g.rotation.x=-.6;return g},
- hoops(m){const g=new THREE.Group();
-  for(const x of[-1,1]){const h=torus(.82,.13,m);h.position.set(x*1.05,-.2,0);h.rotation.y=x*.35;g.add(h);
-   for(let i=-4;i<=4;i++){const a=-Math.PI/2+i*.2,q=gem(.085);q.rotation.x=Math.PI/2;q.position.set(Math.cos(a)*.82,Math.sin(a)*.82,.13);h.add(q)}
-   g.add(ball(.14,m,x*1.05,.68,0))}
-  return g},
- tikka(m){const g=new THREE.Group();
-  for(let i=0;i<18;i++){const l=torus(.08,.024,m);l.position.y=.55+i*.11;if(i%2)l.rotation.y=Math.PI/2;g.add(l)}
-  const s=gem(.34,ruby);s.rotation.x=Math.PI/2;s.position.set(0,-.3,.05);g.add(s,mesh(new THREE.TorusGeometry(.4,.09,20,80),m,0,-.3,0));
-  for(let i=0;i<18;i++){const a=i*Math.PI/9;g.add(ball(.09,m,Math.cos(a)*.58,-.3+Math.sin(a)*.58,0))}
-  g.add(ball(.14,m,0,.42,0));
-  for(let i=-2;i<=2;i++){const y=-1.12+Math.abs(i)*.08;g.add(ball(.05,m,i*.2,y+.14,0),ball(.1,m,i*.2,y,0))}
-  return g},
- choker(m){const g=new THREE.Group();
-  const c=new THREE.CatmullRomCurve3([V(-2,.95,-.7),V(-1.3,.15,0),V(0,-.25,.3),V(1.3,.15,0),V(2,.95,-.7)]);
-  for(const dy of[.3,-.02]){const row=new THREE.CatmullRomCurve3(c.getSpacedPoints(20).map(p=>V(p.x,p.y+dy,p.z)));
-   g.add(mesh(new THREE.TubeGeometry(row,160,.035,10),m));for(const p of row.getSpacedPoints(64))g.add(ball(.07,m,p.x,p.y,p.z))}
-  for(let i=0;i<=16;i++){const p=c.getPointAt(i/16),k=1-Math.abs(i-8)*.04,z=p.z+.08;
-   g.add(mesh(new THREE.TorusGeometry(.13*k,.035,12,32),m,p.x,p.y+.14,z));
-   const s=gem(.1*k,i%2?emerald:ruby);s.rotation.x=Math.PI/2;s.position.set(p.x,p.y+.14,z);g.add(s);
-   for(let j=0;j<6;j++){const a=j*Math.PI/3;g.add(ball(.045*k,m,p.x+Math.cos(a)*.18*k,p.y+.14+Math.sin(a)*.18*k,z))}
-   const len=.2+.3*k*k*(1-Math.abs(i-8)/10);
-   g.add(mesh(new THREE.CylinderGeometry(.012,.012,len,6),m,p.x,p.y-len/2,z),ball(.09*k,m,p.x,p.y-len-.05,z))}
-  g.position.y=-.1;g.scale.setScalar(.95);return g},
- kasu(m){const g=new THREE.Group();
-  const coin=(x,y,z,r)=>{const face=m.clone();face.roughness=.35;const cut=m.clone();cut.color.multiplyScalar(.45);const d=mesh(new THREE.CylinderGeometry(r,r,.035,32),face,x,y,z);d.rotation.x=Math.PI/2;
-   g.add(d,mesh(new THREE.TorusGeometry(r*.88,r*.1,10,40),cut,x,y,z+.025),mesh(new THREE.TorusGeometry(r*.52,r*.09,8,32),cut,x,y,z+.025),ball(r*.24,cut,x,y,z+.02))};
-  [[1.35,.35,15],[1.75,-1.35,23]].forEach(([w,low,n],row)=>{
-   const c=new THREE.CatmullRomCurve3([V(-w,1.9,-.4),V(-w*.85,(1.9+low)/2-.25,0),V(0,low,.2),V(w*.85,(1.9+low)/2-.25,0),V(w,1.9,-.4)]);
-   g.add(mesh(new THREE.TubeGeometry(c,160,.04,10),m));
-   for(let i=1;i<n;i++){const p=c.getPointAt(i/n);coin(p.x,p.y-.13,p.z+(i%2)*.07,.14+row*.015)}});
-  coin(0,-1.72,.3,.3);const s=gem(.12,ruby);s.rotation.x=Math.PI/2;s.position.set(0,-1.72,.38);g.add(s);
-  return g},
- vaddanam(m){const g=new THREE.Group(),R=1.85;
-  for(const y of[-.27,.27]){const t=torus(R,.06,m);t.rotation.x=Math.PI/2;t.position.y=y;g.add(t)}
-  const band=m.clone();band.side=THREE.DoubleSide;g.add(mesh(new THREE.CylinderGeometry(R-.03,R-.03,.5,120,1,true),band));
-  for(let i=0;i<28;i++){const a=i*Math.PI/14,u=new THREE.Group();u.position.set(Math.sin(a)*R,0,Math.cos(a)*R);u.rotation.y=a;
-   u.add(torus(.17,.04,m));const s=gem(.12,i%2?emerald:ruby);s.rotation.x=Math.PI/2;u.add(s);
-   for(let j=0;j<8;j++){const b=j*Math.PI/4;u.add(ball(.038,m,Math.cos(b)*.22,Math.sin(b)*.22,.02))}
-   u.add(ball(.08,m,0,-.42,0));g.add(u)}
-  const f=new THREE.Group();f.position.set(0,0,R+.08);f.add(mesh(new THREE.TorusGeometry(.48,.09,20,64),m),torus(.3,.05,m));
-  const s=gem(.25,ruby);s.rotation.x=Math.PI/2;f.add(s);
-  for(let j=0;j<16;j++){const b=j*Math.PI/8;f.add(ball(.075,m,Math.cos(b)*.62,Math.sin(b)*.62,0))}
-  for(let i=-3;i<=3;i++){const len=.55-Math.abs(i)*.09;f.add(mesh(new THREE.CylinderGeometry(.012,.012,len,6),m,i*.17,-.6-len/2,0),ball(.085,m,i*.17,-.62-len,0))}
-  g.add(f);g.rotation.x=.3;g.position.y=.25;return g},
- pendant(m){const g=new THREE.Group();
-  const pts=[];for(let i=0;i<=40;i++){const t=i/40*Math.PI*2;pts.push(V(.95*Math.sin(t)*Math.sin(t/2),-.55+Math.cos(t)*1.0))}
-  g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.slice(0,-1),true),200,.1,20,true),m));
-  const s=gem(.46);s.rotation.x=Math.PI/2;s.position.set(0,-1,0);g.add(s);
-  const bail=torus(.2,.055,m);bail.position.y=.62;bail.rotation.y=.5;g.add(bail);
-  const c=new THREE.CatmullRomCurve3([V(-1.9,2.3,-.4),V(-.9,1.3,-.1),V(0,.8),V(.9,1.3,-.1),V(1.9,2.3,-.4)]);
-  for(let i=0;i<=54;i++){const u=i/54,l=torus(.075,.022,m),tan=c.getTangentAt(u);l.position.copy(c.getPointAt(u));
-   l.quaternion.setFromUnitVectors(V(1,0),tan);if(i%2)l.rotateX(Math.PI/2);g.add(l)}
-  g.position.y=-.1;return g}
-};
-
-// centre a piece and measure it, so it can be sized to stay inside its arch
-function fit(o){
- o.updateMatrixWorld(true);
- const c=new THREE.Box3().setFromObject(o,true).getCenter(new THREE.Vector3()),v=new THREE.Vector3();let R=0;
- o.traverse(n=>{const a=n.geometry?.attributes.position;if(a)for(let i=0;i<a.count;i++)R=Math.max(R,v.fromBufferAttribute(a,i).applyMatrix4(n.matrixWorld).distanceTo(c))});
- o.position.sub(c);return R;
-}
-function makeRenderer(canvas){
- const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!canvas});
- r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.03;r.outputColorSpace=THREE.SRGBColorSpace;
- const scene=new THREE.Scene(),p=new THREE.PMREMGenerator(r);
- scene.environment=p.fromScene(studio(0x8a8588,11,[0xffffff,0xfff1dc,0xe8f0ff]),.02).texture;
- const sparkle=p.fromScene(studio(0x666a75,70,[0xffffff,0xbcd6ff,0xffffff,0xffd9ec,0xfff0c8]),0).texture;
- scene.userData.sparkle=sparkle;
- const key=new THREE.DirectionalLight(0xfff0dd,2.2);key.position.set(3,4,5);scene.add(key);
- const rim=new THREE.DirectionalLight(0xffe2a8,1.4);rim.position.set(-4,2,-3);scene.add(rim);
- scene.add(new THREE.HemisphereLight(0xfff6e0,0x2a1a08,.35));
- const cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,.7,9.5);cam.lookAt(0,0,0);
- hdr.then(t=>{if(t){scene.environment=p.fromEquirectangular(t).texture;key.intensity=1.6;rim.intensity=.9}});
- return{r,scene,cam};
-}
-try{
- const main=makeRenderer($("view")),holder=new THREE.Group();main.scene.add(holder);
- // stage backdrop drawn inside the scene so the glow pass keeps it
- {const g=document.createElement("canvas");g.width=g.height=512;const x=g.getContext("2d"),rg=x.createRadialGradient(256,230,0,256,256,360);
-  rg.addColorStop(0,"#6b1a2b");rg.addColorStop(.62,"#33070f");rg.addColorStop(1,"#180308");x.fillStyle=rg;x.fillRect(0,0,512,512);
-  const bg=new THREE.CanvasTexture(g);bg.colorSpace=THREE.SRGBColorSpace;main.scene.background=bg}
- const composer=new EffectComposer(main.r,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:mobile?0:4}));
- composer.addPass(new RenderPass(main.scene,main.cam));
- const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.14,.2,.97);composer.addPass(bloom);
- composer.addPass(new OutputPass());
- const spark=new THREE.PointLight(0xffffff,12);main.scene.add(spark);
- let radius=2,ry=.2,rx=0,drag=null,current="";
- const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
- window.show3d=()=>{const k=state.metal+"-"+state.piece;if(k===current)return;current=k;
-  holder.clear();const o=build[state.piece](mats[state.metal]);radius=fit(o);holder.add(o);ry=.2;rx=0};
- show3d();
- const c=$("view");
- c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
- c.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx=Math.max(-.8,Math.min(.8,rx+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]};
- c.onpointerup=c.onpointercancel=()=>drag=null;
- c.onkeydown=e=>{const d={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(d){e.preventDefault();ry+=d[0];rx+=d[1]}};
-  main.r.setAnimationLoop(t=>{
-  if(gemMat.envMap!==main.scene.userData.sparkle){gemMat.envMap=main.scene.userData.sparkle;gemMat.needsUpdate=true}
-  const w=c.clientWidth,h=c.clientHeight;
-  const pr=mobile?Math.min(devicePixelRatio,2):Math.min(Math.max(devicePixelRatio,1)*1.5,3);
-  if(c.width!==Math.floor(w*pr)||c.height!==Math.floor(h*pr)){main.r.setPixelRatio(pr);main.r.setSize(w,h,false);composer.setPixelRatio(pr);composer.setSize(w,h)}
-  main.cam.aspect=w/h;main.cam.position.z=Math.max(9.5,9/(w/h));main.cam.updateProjectionMatrix();
-  const half=main.cam.position.length()*Math.tan(main.cam.fov*Math.PI/360);
-  holder.scale.setScalar(.82*Math.min(half,half*w/h)/radius);
-  holder.rotation.set(rx,ry+(drag||still?0:Math.sin(t*.0007)*.55),0);
-  spark.position.set(Math.sin(t*.001)*3,2,3);
-  composer.render()});
- // product pictures are rendered from the same 3D models
- const off=makeRenderer();off.r.setPixelRatio(1);off.r.setSize(800,800,false);off.cam.position.set(0,.6,8.2);off.cam.lookAt(0,0,0);
- const offGem=gemMat.clone();offGem.envMap=off.scene.userData.sparkle;
- const queue=Object.keys(METALS).flatMap(m=>Object.keys(PIECES).map(p=>[m,p])).sort((a,b)=>((b[0]==="gold"&&["haram","choker","jhumka","kada","mangalsutra","kasu","vaddanam","ring"].includes(b[1]))-(a[0]==="gold"&&["haram","choker","jhumka","kada","mangalsutra","kasu","vaddanam","ring"].includes(a[1])))||(b[0]===state.filter)-(a[0]===state.filter));
- const next=()=>{const item=queue.shift();if(!item){off.r.dispose();return}
-  const[m,p]=item,o=build[p](mats[m]),w=new THREE.Group();w.scale.setScalar(2.25/fit(o));w.add(o);o.traverse(n=>{if(n.material===gemMat)n.material=offGem});w.rotation.y=["jhumka","choker","kasu","haram","mangalsutra","chain"].includes(p)?.15:.45;
-  off.scene.add(w);off.r.render(off.scene,off.cam);thumbs[m+"-"+p]=off.r.domElement.toDataURL("image/webp",.92);off.scene.remove(w);
-  document.querySelectorAll(`[data-thumb="${m}-${p}"]`).forEach(i=>i.src=thumbs[m+"-"+p]);const pic=document.querySelector(`[data-k="${m}-${p}"]`);if(pic){const img=new Image();img.alt=label(m+"-"+p);img.src=thumbs[m+"-"+p];pic.replaceChildren(img)}
-  setTimeout(next,16)};
- hdr.then(next);
-}catch(e){$("hint").textContent="3D view is not available on this device. You can still browse and order below.";console.error(e)}
-</script>
 <script>
 {const wa=t=>"https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(t);
- const go=p=>{state.piece=p;if(!/gold|rose/.test(state.metal))state.metal="gold";ui();scrollTo({top:0,behavior:"smooth"})};
- document.querySelectorAll("#catNav button,.cat").forEach(b=>b.onclick=()=>{if(b.dataset.m){state.filter=b.dataset.m;filters();grid();$("collection").scrollIntoView({behavior:"smooth"})}else go(b.dataset.p)});
+ document.querySelectorAll("#catNav button,.cat").forEach(b=>b.onclick=()=>{if(b.dataset.go)$(b.dataset.go).scrollIntoView({behavior:"smooth"});else show(b.dataset.p)});
  const vc=wa("Hello, I would like to book a video call to see some jewellery.");
  for(const id of["vcLink","vcBtn","footVc"])$(id).href=vc;
  $("footWa").href=wa("Hello, I have a question about your jewellery.");
@@ -862,6 +621,7 @@ try{
  // models wearing the jewellery: shown when photos are listed in config.js (SHOP.models)
  const M=SHOP.models||[];
  if(M.length){for(const x of M){const f=document.createElement("figure");f.className="rv sweep";const i=new Image();i.src=x.file;i.alt=x.name||"";i.loading="lazy";const c=document.createElement("figcaption");c.textContent=x.name||"";f.append(i,c);$("modelGrid").append(f)}$("models").hidden=false}
+ if(M.length)$("models").querySelector("h2").innerHTML='Our jewellery, <span class="gold-text">as she wears it</span>';
  for(const b of document.querySelectorAll("#occ [data-model]")){const x=M.find(m=>m.collection===b.dataset.model);if(x)b.style.setProperty("--c","linear-gradient(180deg,rgba(26,4,8,.1) 30%,rgba(26,4,8,.88)),url('"+x.file+"') center/cover")}
  // cinematic scroll reveal
  let ticking=false;
@@ -879,7 +639,7 @@ try{
  // gentle parallax on the hero text
  const ht=document.querySelector(".hero>div");addEventListener("scroll",()=>{const y=scrollY;if(y<900)ht.style.transform="translateY("+(y*.12)+"px)"},{passive:true});
  // skip the intro after the first visit in this session
- if(sessionStorage.sn_seen){document.querySelector(".intro").remove();document.querySelectorAll(".hero .up").forEach(e=>e.style.animationDelay="0s")}sessionStorage.sn_seen=1;
+ if(sessionStorage.sn_seen){document.querySelector(".intro").remove();document.querySelectorAll(".hero .up,.scue").forEach(e=>e.style.animationDelay=".5s");document.querySelector(".hbg img").style.animationDelay="0s,3.4s";document.querySelector(".hbg i").style.animationDelay="1.2s";document.styleSheets[0].insertRule(".bars::before,.bars::after{animation-delay:.2s!important}")}sessionStorage.sn_seen=1;
 }
 </script>
 </body>

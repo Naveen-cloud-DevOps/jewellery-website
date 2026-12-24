@@ -23,6 +23,11 @@ window.SHOP = {
   // collection: "bridal", "temple" or "daily" also uses the photo on that collection banner.
   models: [
     // { file: "images/models/bridal.jpg", name: "Bridal choker and vaddanam", collection: "bridal" },
+    { file: "images/models/bridal.jpg", name: "Vivaha bridal set", collection: "bridal" },
+    { file: "images/models/temple.jpg", name: "Lakshmi temple haram", collection: "temple" },
+    { file: "images/models/jhumka.jpg", name: "Ruby jhumkas" },
+    { file: "images/models/bangles.jpg", name: "Bridal kadas" },
+    { file: "images/models/daily.jpg", name: "Everyday gold chain", collection: "daily" },
   ],
   photos: [
     // Put your photos in an "images" folder next to this file, then list them:
